@@ -240,7 +240,8 @@
     pointer-events:none; transition:all .3s; max-width:92vw; }
   #toast.show { opacity:1; transform:translate(-50%,0); }
   .toast-in { padding:11px 16px; border-radius:14px; background:#111827; color:#fff; font-size:14px; font-weight:500;
-    box-shadow:0 10px 30px rgba(0,0,0,.28); }
+    box-shadow:0 10px 30px rgba(0,0,0,.28); display:flex; align-items:center; gap:10px; }
+  .toast-act { border:0; background:rgba(255,255,255,.16); color:#fff; font-weight:700; font-size:13px; padding:6px 10px; border-radius:9px; }
 
   /* ---------- spinner ---------- */
   .spin { width:20px; height:20px; border:3px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:sp .7s linear infinite; display:inline-block; }
@@ -282,6 +283,27 @@
   /* ---------- chart ---------- */
   .chart-box { min-height:220px; }
 
+  /* ---------- calendar ---------- */
+  .cal-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; }
+  .cal-title { font-size:19px; font-weight:800; letter-spacing:-.02em; }
+  .cal-title small { display:block; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:0; margin-top:2px; }
+  .cal-nav { display:flex; align-items:center; gap:6px; }
+  .cal-nav .icon-btn { width:38px; height:38px; border-radius:12px; }
+  .cal-dow { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-bottom:6px; }
+  .cal-dow span { text-align:center; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+  .cal-cell { aspect-ratio:1; border-radius:13px; border:1px solid transparent; background:transparent; padding:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    font-size:13.5px; font-weight:600; color:var(--ink); transition:transform .12s, background .2s; }
+  .cal-cell.blank { visibility:hidden; }
+  .cal-cell.has { background:var(--primary-50); color:var(--primary); border-color:color-mix(in srgb, var(--primary) 20%, transparent); cursor:pointer; }
+  .cal-cell.has.lvl2 { background:color-mix(in srgb, var(--primary) 13%, var(--card)); }
+  .cal-cell.has.lvl3 { background:color-mix(in srgb, var(--primary) 22%, var(--card)); }
+  .cal-cell.has:active { transform:scale(.94); }
+  .cal-cell.today { box-shadow:inset 0 0 0 2px var(--primary); }
+  .cal-cell .dots { display:flex; gap:2px; height:5px; }
+  .cal-cell .dot { width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.85; }
+
   /* ---------- desktop ---------- */
   @media (hover:hover) {
     .card.interactive { transition:box-shadow .2s, transform .2s; }
@@ -317,7 +339,7 @@
 </head>
 <body>
 <noscript><p style="padding:24px;font-family:sans-serif">WeightTracker needs JavaScript. Please enable it and reload.</p></noscript>
-<div id="app" aria-live="polite"></div>
+<div id="app"></div>
 <div id="sheetRoot"></div>
 <div id="toast" role="status" aria-live="polite"><div id="toastInner" class="toast-in"></div></div>
 <script type="module">
@@ -327,7 +349,8 @@ import {
   signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider, deleteUser
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
 import {
-  getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, writeBatch
+  getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+  collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, writeBatch
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
 window.__wtReady = true;
@@ -347,7 +370,10 @@ const fbApp = initializeApp(firebaseConfig);
 let auth;
 try { auth = initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] }); }
 catch { auth = getAuth(fbApp); }
-const db = getFirestore(fbApp);
+let db;
+try {
+  db = initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+} catch { db = getFirestore(fbApp); }
 
 const KG_PER_LB = 0.45359237;
 const USERNAME_RE = /^[a-zA-Z0-9_.-]{3,20}$/;
@@ -365,7 +391,8 @@ const S = {
   user: null, authReady: false, err: false, profile: null, machines: [], entries: [],
   got: { m: false, e: false },
   unit: validUnit(store.get('wt_unit')) || 'kg',
-  lastUnit: validUnit(store.get('wt_last_unit')), q: '', sort: 'recent',
+  lastUnit: validUnit(store.get('wt_last_unit')), q: '',
+  sort: ['recent', 'weight', 'name'].includes(store.get('wt_sort')) ? store.get('wt_sort') : 'recent',
   accent: ACCENT_KEYS.includes(store.get('wt_accent')) ? store.get('wt_accent') : 'blue',
   theme: ['auto', 'light', 'dark'].includes(store.get('wt_theme')) ? store.get('wt_theme') : 'auto'
 };
@@ -387,7 +414,7 @@ const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;' }[c]));
 const ICONS = {
   plus: '<path d="M5 12h14M12 5v14"/>', minus: '<path d="M5 12h14"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  'chevron-left': '<path d="m15 18-6-6 6-6"/>', pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  'chevron-left': '<path d="m15 18-6-6 6-6"/>', 'chevron-right': '<path d="m9 18 6-6-6-6"/>', pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
   history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
   'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
   'trending-down': '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
@@ -422,6 +449,7 @@ const round1 = n => Math.round(n * 10) / 10;
 const num = n => String(round1(n));
 const conv = (w, from, to) => from === to ? Number(w) : (from === 'kg' ? Number(w) / KG_PER_LB : Number(w) * KG_PER_LB);
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const localIso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fmtDate = (iso, year) => {
   const d = new Date(iso + 'T00:00:00');
   if (isNaN(d)) return esc(iso);
@@ -436,6 +464,15 @@ const relDay = iso => {
   if (iso === y.toISOString().slice(0, 10)) return 'Yesterday';
   return '';
 };
+function streakDays() {
+  const days = new Set(S.entries.map(e => e.date).filter(Boolean));
+  if (!days.size) return 0;
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  if (!days.has(localIso(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (days.has(localIso(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
 const mkEmail = u => `${u.toLowerCase()}@users.weighttracker.app`;
 const loginName = () => S.user?.email?.split('@')[0] || 'user';
 const displayName = () => S.profile?.displayName || loginName();
@@ -448,13 +485,24 @@ const imgTag = (m) => safePhoto(m.photo)
   : `<div class="noimg"><i data-lucide="dumbbell"></i></div>`;
 const e1rm = (w, reps) => (reps > 0 && reps < 37) ? w * (1 + reps / 30) : null;
 
-let toastTimer;
-function toast(msg, isErr) {
+let toastTimer, toastAction = null;
+function toast(msg, isErr, action) {
   const t = $('#toast'), inner = $('#toastInner');
   if (!t || !inner) return;
   inner.textContent = msg; inner.style.background = isErr ? 'var(--red)' : '';
+  toastAction = action || null;
+  if (action) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toast-act'; b.textContent = action.label;
+    b.addEventListener('click', () => {
+      const a = toastAction; toastAction = null;
+      t.classList.remove('show'); clearTimeout(toastTimer);
+      try { a && a.fn && a.fn(); } catch (e) { console.error(e); }
+    });
+    inner.appendChild(b);
+  }
   t.classList.add('show'); clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); toastAction = null; }, action ? 6000 : 3000);
 }
 function setBusy(btn, on) {
   if (!btn) return;
@@ -508,6 +556,18 @@ function closeSheet() {
   }, 300);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheetRoot').classList.contains('active')) closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+  const a = document.activeElement;
+  const typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable);
+  if (typing || !S.user || $('#sheetRoot').classList.contains('active')) return;
+  if (e.key === '/') {
+    const s = $('#search');
+    if (s) { e.preventDefault(); s.focus(); s.select && s.select(); }
+  } else if (e.key === 'n' || e.key === 'N') {
+    e.preventDefault(); machineSheet();
+  }
+});
 
 function confirmSheet({ title, text, label, onConfirm, password }) {
   openSheet(`
@@ -638,6 +698,7 @@ async function avatarToDataUrl(file) {
 function navBar(active) {
   return `<nav class="nav" aria-label="Main"><div class="nav-in">
     <a href="#/" class="${active === 'home' ? 'on' : ''}" ${active === 'home' ? 'aria-current="page"' : ''}><i data-lucide="dumbbell"></i>Machines</a>
+    <a href="#/calendar" class="${active === 'calendar' ? 'on' : ''}" ${active === 'calendar' ? 'aria-current="page"' : ''}><i data-lucide="calendar"></i>Calendar</a>
     <a href="#/profile" class="${active === 'profile' ? 'on' : ''}" ${active === 'profile' ? 'aria-current="page"' : ''}><i data-lucide="user"></i>Profile</a>
   </div></nav>`;
 }
@@ -714,7 +775,8 @@ function dashboardView() {
   const wkIso = wk.toISOString().slice(0, 10);
   const week = S.entries.filter(e => e.date >= wkIso);
   const days = new Set(week.map(e => e.date)).size;
-  const wkReps = week.reduce((n, e) => n + (Number(e.reps) || 1), 0);
+  const sessions = week.length;
+  const streak = streakDays();
   app.innerHTML = `
   <header class="topbar"><div class="topbar-in">
     <a href="#/" data-act="home" aria-label="WeightTracker – go to Machines">${brand}</a>
@@ -726,11 +788,11 @@ function dashboardView() {
   <main class="page fade-in">
     <section class="hero">
       <h2>Hey, ${esc(displayName())} 👋</h2>
-      <p class="sub">${days ? `${days} workout day${days === 1 ? '' : 's'} this week. Keep it going.` : 'Ready for the next session?'}</p>
+      <p class="sub">${days ? `${days} workout day${days === 1 ? '' : 's'} this week. Keep it going.` : 'Ready for the next session?'}${streak > 1 ? ` · ${streak}-day streak` : ''}</p>
       <div class="stat-grid">
         <div class="stat"><b>${S.machines.length}</b><span>Machines</span></div>
         <div class="stat"><b>${days}</b><span>Days this week</span></div>
-        <div class="stat"><b>${wkReps}</b><span>Reps this week</span></div>
+        <div class="stat"><b>${sessions}</b><span>Sessions</span></div>
       </div>
     </section>
     <section style="margin-top:24px">
@@ -855,6 +917,107 @@ function drawChart(list) {
 }
 let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if ($('#chart') && chartList) drawChart(chartList); }, 200); });
 
+/* ---------- calendar ---------- */
+const calPad = n => String(n).padStart(2, '0');
+const isoOf = d => `${d.getFullYear()}-${calPad(d.getMonth() + 1)}-${calPad(d.getDate())}`;
+function calMonth() {
+  const now = new Date();
+  const v = store.get('wt_cal');
+  if (v && /^\d{4}-\d{2}$/.test(v)) { const [y, m] = v.split('-').map(Number); return { y, m: m - 1 }; }
+  return { y: now.getFullYear(), m: now.getMonth() };
+}
+function shiftMonth(delta) {
+  const { y, m } = calMonth();
+  const d = new Date(y, m + delta, 1);
+  store.set('wt_cal', `${d.getFullYear()}-${calPad(d.getMonth() + 1)}`);
+  render();
+}
+function calendarView() {
+  const { y, m } = calMonth();
+  const byDay = new Map();
+  for (const e of S.entries) {
+    if (!e.date) continue;
+    const d = new Date(e.date + 'T00:00:00');
+    if (d.getFullYear() !== y || d.getMonth() !== m) continue;
+    let l = byDay.get(e.date); if (!l) byDay.set(e.date, l = []); l.push(e);
+  }
+  const monthEntries = [...byDay.values()].reduce((n, l) => n + l.length, 0);
+  const activeDays = byDay.size;
+  const first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7; // Monday-first
+  const daysIn = new Date(y, m + 1, 0).getDate();
+  const t = today();
+  const maxPerDay = Math.max(1, ...[...byDay.values()].map(l => l.length));
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push('<div class="cal-cell blank"></div>');
+  for (let d = 1; d <= daysIn; d++) {
+    const iso = `${y}-${calPad(m + 1)}-${calPad(d)}`;
+    const list = byDay.get(iso);
+    if (!list) { cells.push(`<div class="cal-cell${iso === t ? ' today' : ''}">${d}</div>`); continue; }
+    const lvl = list.length >= 3 ? 'lvl3' : list.length >= 2 ? 'lvl2' : '';
+    const dots = Array.from({ length: Math.min(list.length, 3) }, () => '<span class="dot"></span>').join('');
+    cells.push(`<button type="button" class="cal-cell has ${lvl}${iso === t ? ' today' : ''}" data-act="cal-day" data-date="${iso}" aria-label="${fmtDate(iso, true)}: ${list.length} entr${list.length === 1 ? 'y' : 'ies'}"><span>${d}</span><span class="dots">${dots}</span></button>`);
+  }
+  while (cells.length % 7) cells.push('<div class="cal-cell blank"></div>');
+  const recent = [...S.entries].filter(e => e.date).sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.created || 0) - (a.created || 0)).slice(0, 6);
+  const names = Object.fromEntries(S.machines.map(x => [x.id, x.name]));
+  app.innerHTML = `
+  <header class="topbar"><div class="topbar-in">
+    <a href="#/" data-act="home" aria-label="WeightTracker – go to Machines">${brand}</a>
+    <div class="row" style="gap:10px">
+      <a href="#/profile" aria-label="Profile" style="display:block">${avatar(42, 16)}</a>
+    </div>
+  </div></header>
+  <main class="page narrow fade-in">
+    <div class="card card-pad">
+      <div class="cal-head">
+        <div class="cal-title">${first.toLocaleDateString(undefined, { month: 'long' })} ${y}<small>${activeDays} active day${activeDays === 1 ? '' : 's'} · ${monthEntries} entr${monthEntries === 1 ? 'y' : 'ies'}</small></div>
+        <div class="cal-nav">
+          <button type="button" data-act="cal-prev" class="icon-btn" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+          <button type="button" data-act="cal-next" class="icon-btn" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="cal-dow">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => `<span>${d}</span>`).join('')}</div>
+      <div class="cal-grid" aria-label="Workout calendar">${cells.join('')}</div>
+      <div class="row" style="gap:14px;margin-top:14px;flex-wrap:wrap">
+        <span class="small muted row" style="gap:6px"><span style="width:10px;height:10px;border-radius:4px;background:var(--primary-50);border:1px solid color-mix(in srgb, var(--primary) 30%, transparent)"></span>Worked out</span>
+        <span class="small muted row" style="gap:6px"><span style="width:14px;height:14px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--primary)"></span>Today</span>
+        <span class="small muted row" style="gap:6px"><span style="display:flex;gap:2px"><span class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--primary)"></span><span class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--primary)"></span></span>1 dot = 1 entry</span>
+      </div>
+    </div>
+    <div class="card" style="padding:18px 18px 8px;margin-top:14px">
+      <div class="section-head"><h3>Recent activity</h3></div>
+      ${recent.length ? recent.map(e => `
+        <div class="row between" style="padding:10px 0;border-top:1px solid var(--border);gap:10px">
+          <div class="grow" style="min-width:0"><div style="font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(names[e.machineId] || '(deleted machine)')}</div>
+            <div class="small muted">${fmtDate(e.date)}${e.reps ? ' · ' + esc(e.reps) + ' reps' : ''}</div></div>
+          <span style="font-weight:800;color:var(--primary);white-space:nowrap">${showW(e)}</span>
+        </div>`).join('') : `<p class="small muted center" style="padding:18px 0">Nothing logged yet. Your workouts will show up here.</p>`}
+    </div>
+  </main>
+  ${navBar('calendar')}`;
+}
+function calDaySheet(date) {
+  const names = Object.fromEntries(S.machines.map(x => [x.id, x.name]));
+  const list = S.entries.filter(e => e.date === date).sort((a, b) => (b.created || 0) - (a.created || 0));
+  openSheet(`
+    <div class="sheet-head">
+      <div><h2>${fmtDate(date, true)}</h2><p>${list.length} entr${list.length === 1 ? 'y' : 'ies'} logged</p></div>
+      <button data-close class="icon-btn" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    ${list.map(e => {
+      const m = S.machines.find(x => x.id === e.machineId);
+      return `<div class="row between" style="padding:12px 0;border-top:1px solid var(--border);gap:10px">
+        <div class="grow" style="min-width:0">
+          <button type="button" data-act="open" data-id="${esc(e.machineId)}" style="border:0;background:none;padding:0;font-weight:700;font-size:14.5px;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">${esc(names[e.machineId] || '(deleted machine)')}</button>
+          <div class="small muted">${e.reps ? esc(e.reps) + ' reps' : 'No reps'}${e.note ? ' · ' + esc(e.note) : ''}</div>
+        </div>
+        <span style="font-weight:800;color:var(--primary);white-space:nowrap">${showW(e)}</span>
+        ${m ? `<button data-act="edit-entry" data-id="${esc(e.id)}" data-m="${esc(e.machineId)}" class="icon-btn" style="width:36px;height:36px;border-radius:11px" aria-label="Edit entry"><i data-lucide="pencil"></i></button>` : ''}
+      </div>`;
+    }).join('')}
+  `);
+}
+
 function profileView() {
   const photo = safePhoto(S.profile?.photo);
   app.innerHTML = `
@@ -937,6 +1100,7 @@ function render() {
     if (S.err && !loaded()) { errorView(); icons(); return; }
     const parts = (location.hash.slice(1) || '/').split('/').filter(Boolean);
     if (parts[0] === 'machine' && parts[1]) machineView(decodeURIComponent(parts[1]));
+    else if (parts[0] === 'calendar') calendarView();
     else if (parts[0] === 'profile') profileView();
     else dashboardView();
     icons();
@@ -1019,12 +1183,13 @@ function entrySheet(machineId, entry) {
   const m = S.machines.find(x => x.id === machineId); if (!m) return;
   const list = entriesFor(machineId);
   const editing = !!entry; const base = entry || list[0];
-  const u = validUnit(base?.unit) || S.lastUnit || S.unit;
+  let u = validUnit(base?.unit) || S.lastUnit || S.unit;
   const lastW = store.get('wt_last_w') || '';
   const lastR = store.get('wt_last_r') || '';
   const startW = entry ? String(entry.weight) : (base ? String(base.weight) : lastW);
-  const startR = entry && entry.reps ? String(entry.reps) : (lastR || (base && base.reps ? String(base.reps) : ''));
+  const startR = entry && entry.reps ? String(entry.reps) : (base && base.reps ? String(base.reps) : lastR);
   const dup = !editing && list.some(e => e.date === today());
+  const prevBest = list.reduce((mx, x) => (!entry || x.id !== entry.id) ? Math.max(mx, conv(x.weight, x.unit, S.unit)) : mx, 0);
   openSheet(`
     <div class="sheet-head">
       <div><h2>${editing ? 'Edit entry' : 'Log weight'}</h2><p>${esc(m.name)}</p></div>
@@ -1088,12 +1253,20 @@ function entrySheet(machineId, entry) {
         S.lastUnit = u; store.set('wt_last_unit', u);
         store.set('wt_last_w', String(w)); if (reps) store.set('wt_last_r', String(reps));
         try { navigator.vibrate && navigator.vibrate(15); } catch {}
-        closeSheet(); toast(editing ? 'Entry updated' : 'Weight saved');
+        const saved = conv(w, u, S.unit), isPr = prevBest > 0 && saved > prevBest;
+        closeSheet(); toast(isPr ? `New PR: ${num(saved)} ${S.unit}!` : (editing ? 'Entry updated' : 'Weight saved'));
       } catch (err) { console.error(err); toast(err.message || 'Could not save', true); setBusy(btn, false); }
     };
     if (editing) $('#eDel', sh).onclick = () => confirmSheet({
       title: 'Delete this entry?', text: 'This weight record will be permanently deleted.', label: 'Delete',
-      onConfirm: async () => { await deleteDoc(doc(db, 'users', uid(), 'entries', entry.id)); toast('Entry deleted'); }
+      onConfirm: async () => {
+        await deleteDoc(doc(db, 'users', uid(), 'entries', entry.id));
+        const { id: eid, ...data } = entry;
+        toast('Entry deleted', false, { label: 'Undo', fn: async () => {
+          try { await setDoc(doc(db, 'users', uid(), 'entries', eid), data); toast('Entry restored'); }
+          catch (err) { console.error(err); toast(err.message || 'Could not restore entry', true); }
+        } });
+      }
     });
   });
 }
@@ -1181,7 +1354,10 @@ app.addEventListener('click', async e => {
   else if (act === 'log') entrySheet(id);
   else if (act === 'back') location.hash = '#/';
   else if (act === 'unit') { S.unit = validUnit(el.dataset.unit) || 'kg'; store.set('wt_unit', S.unit); render(); }
-  else if (act === 'sort') { S.sort = el.dataset.sort; render(); }
+  else if (act === 'sort') { S.sort = el.dataset.sort; store.set('wt_sort', S.sort); render(); }
+  else if (act === 'cal-prev') shiftMonth(-1);
+  else if (act === 'cal-next') shiftMonth(1);
+  else if (act === 'cal-day') calDaySheet(el.dataset.date);
   else if (act === 'edit-entry') { const en = S.entries.find(x => x.id === id); en && entrySheet(el.dataset.m, en); }
   else if (act === 'export') { try { exportCsv(); } catch (ex) { toast('Could not export', true); } }
   else if (act === 'reload') location.reload();
