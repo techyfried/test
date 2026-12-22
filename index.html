@@ -1,122 +1,1297 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>WeightTracker — Your progress, one lift at a time.</title>
-  <meta name="description" content="A simple, personal log for your gym machines, weights, and progress.">
-  <meta name="theme-color" content="#f6f7f9">
-  <meta name="color-scheme" content="light dark">
-  <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
-  <script>try{var t=localStorage.getItem('wt_theme')||'auto',a=localStorage.getItem('wt_accent');document.documentElement.dataset.theme=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(['blue','green','purple','orange','pink'].includes(a))document.documentElement.dataset.accent=a}catch(e){}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%232563eb%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M19%2020v24m26-24v24M12%2026v12m40-12v12M19%2032h26%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%0A" type="image/svg+xml">
-  <style>
-:root{color-scheme:light;--bg:#f6f7f9;--surface:#fff;--soft:#f0f2f5;--text:#202631;--muted:#687180;--border:#e6e9ee;--primary:#2563eb;--hover:#1d4ed8;--tint:#eef4ff;--accent-text:#2457c5;--green:#21744a;--green-bg:#eaf6ee;--red:#b6333c;--red-bg:#fff0f1;--shadow:0 8px 32px #17203308;--radius:20px}
-:root[data-accent=green]{--primary:#16804b;--hover:#11673c;--tint:#eaf7ef;--accent-text:#137341}
-:root[data-accent=purple]{--primary:#7850d9;--hover:#6340b5;--tint:#f1edfc;--accent-text:#6940c1}
-:root[data-accent=orange]{--primary:#bd541d;--hover:#a04516;--tint:#fff1e8;--accent-text:#a84718}
-:root[data-accent=pink]{--primary:#bc386d;--hover:#a02b5b;--tint:#fcedf3;--accent-text:#af2d61}
-:root[data-theme=dark]{color-scheme:dark;--bg:#101317;--surface:#191d23;--soft:#232831;--text:#eef0f4;--muted:#a2acba;--border:#2b323c;--tint:#202d48;--accent-text:#99baff;--green:#8bdbab;--green-bg:#1c3428;--red:#ffabb1;--red-bg:#392328;--shadow:none}
-:root[data-theme=dark][data-accent=green]{--tint:#1b3329;--accent-text:#84d7a8}
-:root[data-theme=dark][data-accent=purple]{--tint:#302744;--accent-text:#c3adff}
-:root[data-theme=dark][data-accent=orange]{--tint:#3a2a21;--accent-text:#ffb889}
-:root[data-theme=dark][data-accent=pink]{--tint:#392332;--accent-text:#ffa4c8}
-*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}button{border:0}button:disabled{opacity:.55;cursor:wait}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(27px,4vw,36px);font-weight:750}h2{font-size:21px;font-weight:700}h3{font-size:17px;font-weight:700}img,svg{display:block;max-width:100%}img{height:auto}svg{flex-shrink:0}input{min-width:0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--primary);outline-offset:4px}[hidden]{display:none!important}.icon{width:20px;height:20px;stroke-width:1.8}.muted{color:var(--muted)}.small{font-size:13px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:grid;gap:20px}.center{text-align:center}.mt{margin-top:20px}.mb{margin-bottom:20px}.break{overflow-wrap:anywhere}.skip-link{position:fixed;top:8px;left:8px;background:var(--surface);padding:12px;z-index:200;transform:translateY(-150%)}.skip-link:focus{transform:none}.container{max-width:1160px;padding-inline:32px;margin-inline:auto}.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:20}.header-inner{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.6px}.brand-mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:var(--primary);color:white}.brand-mark .icon{width:24px;height:24px}.desktop-nav{display:flex;align-items:center;gap:7px}.nav-link{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:650;min-height:44px}.nav-link.active{background:var(--tint);color:var(--accent-text)}.header-right{display:flex;align-items:center;gap:17px}.local-label,.status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}.avatar{width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:var(--tint);color:var(--accent-text);font-weight:700;display:grid;place-items:center;overflow:hidden;flex-shrink:0}.avatar img{width:100%;height:100%;object-fit:cover}.avatar.large{width:76px;height:76px;font-size:27px}.main{padding-top:43px;padding-bottom:76px}.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}.welcome .eyebrow{margin-bottom:9px}.welcome p{margin-top:10px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 17px;border-radius:11px;font-weight:650;font-size:14px;background:var(--soft);border:1px solid transparent;white-space:normal;transition:background .15s,transform .15s}.btn.primary{background:var(--primary);color:#fff;box-shadow:0 3px 6px #12397c0d}.btn.secondary{background:var(--surface);border-color:var(--border)}.btn.tinted{background:var(--tint);color:var(--accent-text)}.btn.danger{color:var(--red);background:var(--red-bg)}.btn.full{width:100%}.btn .icon{width:18px;height:18px}.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:11px;background:transparent;color:var(--muted);flex-shrink:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:35px}.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 23px;display:flex;align-items:center;gap:15px}.stat-icon{width:43px;height:43px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--muted)}.stat:nth-child(2) .stat-icon{background:var(--tint);color:var(--accent-text)}.stat:nth-child(3) .stat-icon{background:var(--green-bg);color:var(--green)}.stat strong{font-size:25px;line-height:1.2;letter-spacing:-.7px}.stat p{font-size:12px;color:var(--muted);margin-top:3px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.section-heading h2{font-size:21px}.count{display:inline-block;border:1px solid var(--border);border-radius:7px;vertical-align:middle;padding:2px 7px;font-size:12px;letter-spacing:0;color:var(--muted);margin-left:7px}.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:21px}.search{position:relative;flex:1;max-width:360px}.search>.icon{position:absolute;left:14px;top:14px;color:var(--muted);width:18px;height:18px}.search input{padding-left:41px}.field{display:block;width:100%;border:1px solid var(--border);background:var(--surface);border-radius:10px;min-height:47px;padding:11px 13px;font-size:16px;line-height:1.4;transition:border-color .15s;max-width:100%}.field::placeholder{color:var(--muted);opacity:.85}.field:focus{border-color:var(--primary)}.sort{font-size:13px;min-height:47px;max-width:190px;border:1px solid var(--border);border-radius:10px;padding:10px 30px 10px 12px;background:var(--surface);color:var(--muted)}.toolbar .seg{margin-left:auto}.seg{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--border);padding:3px;background:var(--soft);border-radius:11px;flex-shrink:0}.seg button{min-width:43px;min-height:38px;padding:8px 12px;border-radius:8px;background:transparent;font-size:13px;font-weight:650;color:var(--muted)}.seg button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 4px #0000000d}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-width:0}.machine-visual{height:166px;position:relative;background:var(--soft);overflow:hidden}.machine-visual img{width:100%;height:100%;object-fit:cover}.machine-visual .placeholder{height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 120%,var(--tint),transparent 80%);color:var(--muted)}.placeholder>.icon{width:74px;height:74px;stroke-width:1.15;opacity:.55}.visual-label{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}.visual-label .icon{width:12px;height:12px}.machine-visual .icon-btn{position:absolute;top:8px;right:8px;background:var(--surface);border:1px solid var(--border);min-width:36px;min-height:36px;border-radius:10px}.machine-visual .icon-btn .icon{width:16px;height:16px}.card-body{padding:20px}.machine-name{font:inherit;letter-spacing:inherit;text-align:left;background:transparent;padding:0;min-height:26px;overflow-wrap:anywhere}.machine-name:hover{color:var(--accent-text)}.entry-caption{margin-top:5px;font-size:12px;color:var(--muted)}.weight-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:19px 0 18px;min-height:44px;flex-wrap:wrap}.weight{font-size:32px;line-height:1;letter-spacing:-1.3px;font-weight:750}.weight span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}.change{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:6px;background:var(--green-bg);color:var(--green);font-size:11px;font-weight:650}.change.negative{background:var(--soft);color:var(--muted)}.change .icon{width:13px;height:13px}.card-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.card-actions .btn{min-height:42px;font-size:13px;padding:9px 14px}.card-actions .history{padding-inline:13px;background:var(--soft);color:var(--muted)}.empty{padding:62px 24px;grid-column:1/-1;text-align:center;border:1px dashed var(--border);border-radius:var(--radius);background:var(--surface)}.empty-icon{width:64px;height:64px;margin:0 auto 20px;border-radius:19px;background:var(--tint);color:var(--accent-text);display:grid;place-items:center}.empty-icon .icon{width:30px;height:30px}.empty h2{font-size:22px}.empty p{max-width:360px;margin:10px auto 23px;color:var(--muted);font-size:14px}.footer{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:32px;color:var(--muted);font-size:11px}.footer .icon{width:13px;height:13px}.mobile-nav{display:none}.notice{padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--tint);font-size:13px;margin-bottom:20px;color:var(--accent-text)}.notice .btn{min-height:35px;padding:6px 10px}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.panel{padding:25px}.panel>h2{font-size:18px}.panel>p{margin-top:7px;color:var(--muted);font-size:13px}.panel .eyebrow{margin-bottom:7px}.panel form,.form-stack{display:grid;gap:17px}.label{display:block;font-size:12px;font-weight:650;margin-bottom:7px;color:var(--muted)}.setting{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--border);flex-wrap:wrap}.setting:last-child{padding-bottom:0;border:0}.setting-title{font-size:14px;font-weight:600}.swatches{display:flex;gap:8px}.swatch{width:44px;height:44px;display:grid;place-items:center;background:transparent;border-radius:50%;border:2px solid transparent}.swatch span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff}.swatch .icon{width:16px;height:16px}.swatch[aria-pressed=true]{border-color:var(--muted)}.danger-panel{border-color:var(--red)}.detail-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}.detail-grid .history-panel{grid-column:1/-1}.detail-heading{margin-block:25px}.detail-image{width:100%;max-height:250px;object-fit:cover;border-radius:12px;margin-bottom:20px}.detail-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}.detail-summary>div{padding:14px 10px;background:var(--soft);border-radius:11px}.detail-summary strong{display:block;font-size:17px;margin-top:5px}.chart{margin-top:20px;min-height:205px}.chart svg{width:100%;height:auto;overflow:visible}.chart-empty{padding:65px 16px;text-align:center;color:var(--muted);font-size:13px}.history-row{display:grid;grid-template-columns:1.1fr 1fr .65fr 44px;gap:12px;align-items:center;border-top:1px solid var(--border);padding:14px 0}.history-row .note{grid-column:1/-1;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:-6px}.history-head{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:0;margin-top:10px;padding-bottom:10px}.pr{font-size:9px;display:inline-block;background:var(--green-bg);color:var(--green);padding:2px 5px;border-radius:4px;margin-left:5px}.boot{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;gap:15px;text-align:center}.boot h1{font-size:20px}.spinner{display:inline-block;width:22px;height:22px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}.boot .spinner{color:var(--primary);width:30px;height:30px}.btn .spinner{width:17px;height:17px}.auth-layout{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.08fr 1fr}.auth-story{display:flex;flex-direction:column;justify-content:space-between;padding:46px clamp(32px,6vw,100px);background:var(--surface);border-right:1px solid var(--border)}.auth-story h1{font-size:clamp(40px,4.5vw,64px);line-height:1.08;letter-spacing:-.06em;max-width:500px;margin:50px 0 20px}.auth-story h1 span{color:var(--accent-text)}.auth-story .intro{color:var(--muted);font-size:16px;max-width:360px;line-height:1.8}.auth-illustration{margin-top:35px;max-width:380px;background:var(--bg);padding:23px;border:1px solid var(--border);border-radius:18px;transform:rotate(-3deg);box-shadow:0 16px 36px #00000006}.auth-illustration .spark{margin-top:20px;color:var(--primary)}.auth-story .footer{justify-content:flex-start;margin-top:40px}.auth-main{display:flex;align-items:center;justify-content:center;padding:40px 32px}.auth-box{width:100%;max-width:360px}.auth-box h2{font-size:27px;margin-top:23px}.auth-box>p{font-size:14px;margin:10px 0 26px;color:var(--muted)}.auth-box form{display:grid;gap:18px}.auth-box .seg{display:flex}.auth-box .seg button{flex:1}.password-wrap{position:relative}.password-wrap input{padding-right:49px}.password-wrap .icon-btn{position:absolute;right:2px;top:2px;min-height:43px}.auth-bottom{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}.demo-divider{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted);margin:22px 0}.demo-divider::before,.demo-divider::after{content:"";height:1px;background:var(--border);flex:1}.form-error{font-size:13px;color:var(--red);background:var(--red-bg);padding:11px 13px;border-radius:9px}.modal-root{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:#10172566;overflow-y:auto;overscroll-behavior:contain}.dialog{width:100%;max-width:470px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:23px;padding:26px;box-shadow:0 25px 100px #0003;animation:enter .18s ease-out;outline:none}.dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:24px}.dialog-header h2{font-size:22px;margin-top:5px}.dialog-header p{font-size:13px;color:var(--muted);margin-top:5px}.dialog-header .icon-btn{margin:-4px -7px 0 0}.form-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.weight-input{font-size:28px;font-weight:700;letter-spacing:-1px;min-height:65px}.step-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}.step-buttons .btn{padding:7px;min-height:40px;font-size:13px}.upload-preview{height:145px;background:var(--soft);border:1px dashed var(--border);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}.upload-preview img{width:100%;height:100%;object-fit:cover}.upload-preview .icon{width:30px;height:30px;margin:0 auto 8px}.upload-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.upload-actions .btn{font-size:12px;padding:9px}.helper{color:var(--muted);font-size:11px;margin-top:6px}.dialog-actions{display:grid;gap:9px;margin-top:7px}#toast{position:fixed;left:50%;bottom:calc(25px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:min(90vw,460px);padding:12px 18px;border-radius:11px;box-shadow:0 8px 30px #0002;background:var(--text);color:var(--surface);opacity:0;pointer-events:none;z-index:100;font-size:13px;transition:opacity .2s,transform .2s}#toast.visible{opacity:1;transform:translate(-50%,0)}.noscript{padding:30px;text-align:center}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes spin{to{transform:rotate(360deg)}}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(hover:hover){.btn.primary:hover{background:var(--hover)}.btn.secondary:hover,.icon-btn:hover,.nav-link:hover{background:var(--soft)}.btn.tinted:hover,.btn.danger:hover{filter:brightness(.96)}.card.machine:hover{border-color:var(--muted)}.btn:active{transform:translateY(1px)}}
-@media(min-width:1400px){.container{max-width:1210px}.main{padding-top:50px}.machine-visual{height:190px}}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.local-label{display:none}.container{padding-inline:25px}.stat{padding:18px 16px;gap:11px}.auth-story{padding:35px}.detail-grid{grid-template-columns:1fr}.detail-grid .history-panel{grid-column:auto}}
-@media(max-width:700px){.container{padding-inline:20px}.header-inner{height:68px}.brand{font-size:18px;gap:9px}.brand-mark{width:33px;height:33px}.desktop-nav{display:none}.header-right{gap:8px}.header-right .status{display:none}.main{padding-top:28px;padding-bottom:105px}.welcome{align-items:flex-start;margin-bottom:22px}.welcome p{font-size:13px;max-width:230px}.welcome .eyebrow{font-size:10px}.welcome>.btn{font-size:12px;min-height:43px;padding:10px 12px;margin-top:22px;gap:5px}.welcome>.btn .icon{width:15px;height:15px}.stats{gap:8px;margin-bottom:28px}.stat{padding:14px 12px;gap:0;display:block;border-radius:14px}.stat-icon{display:none}.stat strong{font-size:23px}.stat p{font-size:10px;margin-top:4px}.section-heading{margin-bottom:15px}.section-heading h2{font-size:19px}.toolbar{flex-wrap:wrap;gap:9px}.search{max-width:none;min-width:55%}.sort{flex:1;min-width:140px;max-width:none;order:3}.toolbar .seg{margin-left:0}.grid{gap:14px}.machine-visual{height:150px}.card-body{padding:16px}.card{border-radius:16px}.weight{font-size:29px}.weight-row{margin-block:16px}.card-actions{grid-template-columns:1fr}.card-actions .history{min-height:38px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);z-index:25;padding:7px max(20px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));justify-content:space-around;gap:10px}.mobile-nav .nav-link{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:7px;font-size:10px;background:transparent}.mobile-nav .nav-link.active{color:var(--accent-text)}.mobile-nav .nav-link .icon{width:21px;height:21px}.profile-grid{grid-template-columns:1fr}.panel{padding:21px}.profile-title{font-size:24px}.footer{font-size:10px;flex-wrap:wrap}.auth-layout{grid-template-columns:1fr}.auth-story{padding:26px 24px;border:0;background:var(--bg)}.auth-story h1,.auth-story .intro,.auth-illustration,.auth-story .footer{display:none}.auth-main{align-items:flex-start;padding:22px 24px 45px}.auth-box{max-width:400px}.auth-box h2{font-size:29px}.modal-root{align-items:flex-end;padding:0}.dialog{max-width:100%;max-height:94vh;max-height:94dvh;border-radius:24px 24px 0 0;padding:23px 20px calc(23px + env(safe-area-inset-bottom))}.dialog::before{content:"";display:block;width:34px;height:4px;background:var(--border);border-radius:4px;margin:-11px auto 16px}#toast{bottom:calc(92px + env(safe-area-inset-bottom))}.detail-summary{gap:7px}.detail-summary strong{font-size:15px}.history-row{gap:7px;font-size:13px}.history-head{font-size:10px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.machine-visual{height:175px}.card-actions{grid-template-columns:minmax(0,1fr) auto}.welcome{gap:8px}.welcome h1{font-size:26px}.welcome>.btn{padding-inline:10px}.welcome>.btn .add-label{display:none}.stat p{font-size:10px}.search{min-width:0}.search input{font-size:14px}.seg button{padding-inline:10px;min-width:37px}.weight-row{flex-wrap:nowrap}.setting{gap:10px}.swatches{gap:2px}.swatch{width:39px;height:44px}.form-columns{gap:10px}.history-row{grid-template-columns:1fr .9fr .6fr 36px}.history-row .icon-btn{min-width:36px}.detail-summary>div{padding:12px 8px}.detail-summary .small{font-size:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.btn,.seg button,.card,.icon-btn,.swatch{border:1px solid ButtonText}.nav-link.active,.seg button[aria-pressed=true]{outline:2px solid Highlight}.dot{background:CanvasText}}
-@media print{.topbar,.mobile-nav,.btn,.toolbar,.icon-btn,.footer{display:none!important}.main{padding:0}.container{max-width:none}.grid{grid-template-columns:repeat(2,1fr)}.card{break-inside:avoid;box-shadow:none}body{background:white;color:black}}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>WeightTracker</title>
+<meta name="theme-color" content="#2563EB" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Track the weight you lift on every gym machine." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="WeightTracker" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'" />
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js" />
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js" />
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js" />
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+<style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,-apple-system,BlinkMacSystemSystem,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.right-3{right:.75rem}.top-3{top:.75rem}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-14{height:3.5rem}.h-16{height:4rem}.max-h-\[340px\]{max-height:340px}.min-h-\[52px\]{min-height:52px}.min-h-screen{min-height:100vh}.w-14{width:3.5rem}.w-16{width:4rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-\[1\.1fr_1\.3fr_\.7fr_auto\]{grid-template-columns:1.1fr 1.3fr .7fr auto}.grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.border-t{border-top-width:1px}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246/var(--tw-border-opacity,1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-primary{background-color:var(--primary)}.bg-primary-100{background-color:var(--primary-100)}.bg-primary-50{background-color:var(--primary-50)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:.5rem}.pb-28{padding-bottom:7rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74/var(--tw-text-opacity,1))}.text-primary{color:var(--primary)}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.no-underline{text-decoration-line:none}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+
+<style>
+/* ============ Design system ============ */
+:root {
+  --color-primary: #2563EB;
+  --color-primary-600: #1D4ED8;
+  --color-primary-100: #DBEAFE;
+  --color-primary-50: #EFF6FF;
+  --color-primary-rgb: 37, 99, 235;
+  --color-primary-t: #60A5FA;
+  --color-primary-d: #1E3A8A;
+
+  --bg-body: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --border: #E2E8F0;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --radius-sm: 10px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --topbar-height: 64px;
+  --nav-height: 84px;
+}
+
+[data-theme=dark] {
+  --bg-body: #0B1120;
+  --bg-card: #121926;
+  --border: #1E293B;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-light: #64748B;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-body);
+  color: var(--text-main);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; background: none; border: none; }
+a { color: inherit; text-decoration: none; }
+img, video { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid rgba(var(--color-primary-rgb), 0.3); outline-offset: 2px; }
+
+/* Small utility set the JS HTML still references */
+.flex { display: flex; }
+.grid { display: grid; }
+.hidden { display: none !important; }
+.block { display: block; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1 1 0%; }
+.flex-shrink-0 { flex-shrink: 0; }
+.w-full { width: 100%; }
+.min-w-0 { min-width: 0; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.overflow-hidden { overflow: hidden; }
+.text-center { text-align: center; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gap-2 { gap: 0.5rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+.p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; } .p-6 { padding: 1.5rem; } .p-8 { padding: 2rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.mb-2 { margin-bottom: 0.5rem; } .mb-3 { margin-bottom: 0.75rem; } .mb-4 { margin-bottom: 1rem; } .mb-5 { margin-bottom: 1.25rem; } .mb-8 { margin-bottom: 2rem; }
+.mt-1 { margin-top: 0.25rem; } .mt-2 { margin-top: 0.5rem; } .mt-3 { margin-top: 0.75rem; } .mt-4 { margin-top: 1rem; } .mt-5 { margin-top: 1.25rem; } .mt-6 { margin-top: 1.5rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.leading-tight { line-height: 1.25; }
+.tracking-tight { letter-spacing: -0.025em; }
+.uppercase { text-transform: uppercase; }
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+  height: var(--topbar-height);
+}
+[data-theme=dark] .topbar { background: rgba(11, 17, 32, 0.88); }
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  content-visibility: auto;
+}
+
+/* Buttons */
+.btn-primary, .btn-ghost, .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: var(--radius-btn);
+  border: 0;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.btn-primary { background: var(--color-primary); color: #fff; box-shadow: 0 5px 14px rgba(var(--color-primary-rgb), 0.18); }
+.btn-primary:hover { background: var(--color-primary-600); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-ghost { background: var(--color-primary-50); color: var(--color-primary); }
+.btn-ghost:hover { background: var(--color-primary-100); }
+.btn-danger { background: #FEF2F2; color: #DC2626; }
+.btn-danger:hover { background: #FEE2E2; }
+.btn-primary:disabled, .btn-ghost:disabled, .btn-danger:disabled { opacity: 0.6; cursor: default; }
+
+.plus-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--color-primary);
+  color: #fff;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(var(--color-primary-rgb), 0.35);
+  transition: transform 0.15s;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.plus-btn:active { transform: scale(0.92) rotate(90deg); }
+.plus-btn svg { width: 26px; height: 26px; }
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 0 16px;
+  font-size: 16px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb), 0.12); }
+.input::placeholder { color: var(--text-light); opacity: 1; }
+input[type=date].input { min-width: 0; }
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F6;
+  color: #374151;
+  transition: transform 0.12s, background 0.2s;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.icon-btn:active { transform: scale(0.92); }
+
+/* Bottom nav */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  height: var(--nav-height);
+}
+.nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+.nav a.on { color: var(--color-primary); }
+.nav svg { width: 22px; height: 22px; }
+
+/* Sheet (modal) */
+#sheetRoot { position: fixed; inset: 0; z-index: 50; display: none; }
+#sheetRoot.active { display: block; }
+#sheetRoot .backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); opacity: 0; transition: opacity 0.25s; }
+#sheetRoot.open .backdrop { opacity: 1; }
+#sheetRoot .sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 560px;
+  margin: 0 auto;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-card);
+  border-radius: 26px 26px 0 0;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
+}
+#sheetRoot.open .sheet { transform: none; }
+#sheetRoot .sheet::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--text-light);
+  margin: 0 auto 20px;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  top: calc(14px + env(safe-area-inset-top));
+  transform: translate(-50%, -30px);
+  opacity: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-width: 92vw;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Animations */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.card-in { animation: pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade 0.35s ease both; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.spin {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: sp 0.7s linear infinite;
+  display: inline-block;
+}
+.spin.dark { border-color: rgba(var(--color-primary-rgb), 0.2); border-top-color: var(--color-primary); }
+
+/* Avatar */
+.profile-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  background: var(--color-primary-100);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 800;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+/* Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.chip svg { width: 14px; height: 14px; }
+.chip.up { background: #DCFCE7; color: #15803D; }
+.chip.down { background: #FEE2E2; color: #B91C1C; }
+.chip.flat { background: #F3F4F6; color: #6B7280; }
+[data-theme=dark] .chip.up { background: #14532D; color: #86EFAC; }
+[data-theme=dark] .chip.down { background: #450A0A; color: #FCA5A5; }
+[data-theme=dark] .chip.flat { background: #1F2937; color: #9CA3AF; }
+
+/* Segmented control */
+.seg {
+  display: inline-flex;
+  background: var(--color-primary-50);
+  border-radius: 14px;
+  padding: 4px;
+  gap: 3px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 0 14px;
+  min-height: 42px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.seg button.on { background: var(--bg-card); color: var(--color-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+[data-theme=dark] .seg { background: #0F1726; }
+[data-theme=dark] .seg button { color: #9CA3AF; }
+[data-theme=dark] .seg button.on { background: #1E293B; color: var(--color-primary-t); }
+
+/* Photo preview */
+.preview {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #F3F4F6;
+  border: 2px dashed var(--border);
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.preview.has { border: 0; }
+.preview.err { border-color: #EF4444; color: #EF4444; }
+.preview img { width: 100%; max-height: 260px; object-fit: cover; display: block; }
+
+/* Chart */
+.chart-wrap { position: relative; min-height: 240px; width: 100%; }
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+
+/* Dark mode overrides */
+[data-theme=dark] .icon-btn { background: #1E293B; color: #E5E7EB; }
+[data-theme=dark] .btn-ghost { background: #1E293B; color: var(--color-primary-t); }
+[data-theme=dark] .btn-danger { background: #3B1D1D; color: #FCA5A5; }
+[data-theme=dark] .input { background: #0F1726; border-color: #334155; color: #F3F4F6; }
+[data-theme=dark] .card.del-card { border-color: #7F1D1D; }
+[data-theme=dark] .text-red-700 { color: #FCA5A5; }
+[data-theme=dark] .profile-avatar { background: var(--primary-d); color: var(--primary-t); }
+
+/* Accents */
+:root { --primary: #2563EB; }
+[data-accent=green] { --primary: #15803D; }
+[data-accent=purple] { --primary: #7C3AED; }
+[data-accent=orange] { --primary: #C2410C; }
+[data-accent=pink] { --primary: #BE185D; }
+
+/* Desktop adjustments */
+@media (min-width: 640px) {
+  #sheetRoot .sheet { bottom: auto; top: 50%; border-radius: 26px; opacity: 0; transform: translateY(-40%); }
+  #sheetRoot.open .sheet { opacity: 1; transform: translateY(-50%); }
+  #sheetRoot .sheet::before { display: none; }
+}
+@media (min-width: 768px) {
+  .nav {
+    left: 50%;
+    right: auto;
+    width: 440px;
+    transform: translateX(-50%);
+    bottom: 20px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow-lg);
+  }
+  [data-theme=dark] .nav { border-color: #1F2937; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
 </style>
+
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="app"><main id="main" class="boot"><span class="spinner" aria-hidden="true"></span><h1>Getting your tracker ready…</h1><p class="muted">A little progress, every day.</p></main></div>
-  <div id="modal-root" hidden></div>
-  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-  <noscript><p class="noscript">WeightTracker needs JavaScript to save and display your entries.</p></noscript>
-  <script>
-/* WeightTracker. No build step or third-party UI dependencies. */
-'use strict';
-const $ = (s, root = document) => root.querySelector(s);
-const app = $('#app');
-const storage = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k,v) { try { localStorage.setItem(k,v); return true; } catch { return false; } } };
-const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const paths = {
- dumbbell:'M6 6v12M18 6v12M3 9v6m18-6v6M6 12h12', plus:'M12 5v14M5 12h14', arrow:'M7 17 17 7M7 7h10v10', back:'m14 6-6 6 6 6', close:'m6 6 12 12M6 18 18 6', search:'M21 21l-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0', user:'M20 21v-2a7 7 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0', history:'M3 10a9 9 0 1 1 0 4M3 4v6h6M12 7v5l3 2', edit:'m16 4 4 4M4 20l4-1L21 6a2.1 2.1 0 0 0-3-3L5 16Z', calendar:'M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2', check:'m5 12 4 4L19 6', shield:'M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7Zm-4 9 3 3 5-6', lock:'M6 10h12v11H6ZM8 10V7a4 4 0 0 1 8 0v3', more:'M5 11v2m7-2v2m7-2v2', camera:'M4 6h3l2-3h6l2 3h3v15H4ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0', image:'M3 3h18v18H3Zm0 13 5-5 5 5 4-4 4 4M8 7h.01', download:'M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6', logout:'M9 3H4v18h5m7-14 5 5-5 5m-7-5h12', trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0', chart:'M4 3v17h17M7 14l4-5 4 3 6-7', cloud:'M7 18a5 5 0 0 1-1-10 6 6 0 0 1 12-1 5.5 5.5 0 0 1 0 11Z', sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0'
-};
-const icon = (name, cls='') => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] || paths.dumbbell}"/></svg>`;
-const accents = {blue:'#2563eb',green:'#16804b',purple:'#7850d9',orange:'#bd541d',pink:'#bc386d'};
-const validUnit = u => ['kg','lbs'].includes(u) ? u : 'kg';
-const state = {user:null,profile:{},machines:[],entries:[],ready:false,loaded:false,error:'',q:'',sort:'recent',unit:validUnit(storage.get('wt_unit')),theme:['auto','light','dark'].includes(storage.get('wt_theme'))?storage.get('wt_theme'):'auto',accent:Object.keys(accents).includes(storage.get('wt_accent'))?storage.get('wt_accent'):'blue',mode:'login',pending:false};
-const media = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : {matches:false};
-function theme() { document.documentElement.dataset.theme = state.theme==='dark'||state.theme==='auto'&&media.matches?'dark':'light'; document.documentElement.dataset.accent=state.accent; $('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); }
-media.addEventListener?.('change',theme);
-theme();
-const round = n => Math.round((n+Number.EPSILON)*10)/10;
-const number = n => new Intl.NumberFormat(undefined,{maximumFractionDigits:1}).format(round(n));
-const convert = (w,from,to=state.unit) => from===to?Number(w):from==='kg'?Number(w)/.45359237:Number(w)*.45359237;
-const today = () => {const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
-const dateLabel = (date,year=false) => {const d=new Date(date+'T12:00:00');return Number.isNaN(+d)?'Unknown date':d.toLocaleDateString(undefined,{month:'short',day:'numeric',...(year?{year:'numeric'}:{})});};
-const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(+new Date(d+'T12:00:00'))&&new Date(d+'T12:00:00').getDate()===Number(d.slice(-2))&&d<=today()&&d>='1900-01-01';
-const photo = p => typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<350000?p:'';
-const name = () => state.profile.displayName || state.user?.email?.split('@')[0] || 'Guest';
-const avatar = (large=false) => `<span class="avatar ${large?'large':''}">${photo(state.profile.photo)?`<img src="${photo(state.profile.photo)}" alt="">`:esc(Array.from(name())[0]?.toUpperCase()||'G')}</span>`;
-const brand = () => `<a class="brand" href="#/" aria-label="WeightTracker home"><span class="brand-mark">${icon('dumbbell')}</span>WeightTracker<span style="color:var(--primary)">.</span></a>`;
-let indexRef,entryIndex=new Map();
-function entriesFor(id) {if(indexRef!==state.entries){indexRef=state.entries;entryIndex=new Map();for(const e of state.entries){if(!entryIndex.has(e.machineId))entryIndex.set(e.machineId,[]);entryIndex.get(e.machineId).push(e);}for(const list of entryIndex.values())list.sort((a,b)=>b.date.localeCompare(a.date)||(b.created||0)-(a.created||0));}return entryIndex.get(id)||[];}
-let toastTimer;
-function toast(text) {const t=$('#toast');t.textContent=text;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),3500);}
-function message(e) {return ({'auth/email-already-in-use':'That username is already taken.','auth/invalid-credential':'Your username or password is incorrect.','auth/too-many-requests':'Too many attempts. Please try again later.','auth/network-request-failed':'Check your internet connection and try again.','auth/weak-password':'Choose a password with at least 8 characters.','auth/requires-recent-login':'Please sign in again before continuing.','permission-denied':'Your account cannot access this data. Check the Firestore security rules.','unavailable':'The service is temporarily unavailable. Please try again.'})[e?.code]||e?.message||'Something went wrong. Please try again.';}
-function busy(btn,on) {if(!btn)return;if(on){btn.dataset.label=btn.innerHTML;btn.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Saving…</span>';btn.disabled=true;btn.setAttribute('aria-busy','true');}else{if(btn.dataset.label)btn.innerHTML=btn.dataset.label;btn.disabled=false;btn.removeAttribute('aria-busy');}}
-function seg(kind,values,current) {return `<div class="seg" role="group" aria-label="${kind==='unit'?'Weight units':'Color theme'}">${values.map(v=>`<button type="button" data-action="${kind}" data-value="${v}" aria-pressed="${current===v}">${v==='auto'?'System':v==='kg'||v==='lbs'?v:v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>`;}
-function shell(content,active='machines') {const nav=`<a href="#/" class="nav-link ${active==='machines'?'active':''}" ${active==='machines'?'aria-current="page"':''}>${icon('dumbbell')}Machines</a><a href="#/profile" class="nav-link ${active==='profile'?'active':''}" ${active==='profile'?'aria-current="page"':''}>${icon('user')}Profile</a>`;app.innerHTML=`<header class="topbar"><div class="container header-inner">${brand()}<nav class="desktop-nav" aria-label="Main navigation">${nav}</nav><div class="header-right"><span class="status"><span class="dot"></span>${navigator.onLine?'Connected':'Offline'}</span><a href="#/profile" aria-label="Your profile">${avatar()}</a></div></div></header><main id="main" class="container main">${state.error?`<div role="alert" class="notice">${esc(state.error)} <button class="btn secondary" data-action="retry">Retry</button></div>`:''}${content}</main><nav class="mobile-nav" aria-label="Mobile navigation">${nav}</nav>`;}
-function changeBadge(list) {if(list.length<2)return '';const delta=round(convert(list[0].weight,list[0].unit)-convert(list[1].weight,list[1].unit));return `<span class="change ${delta<=0?'negative':''}">${delta>0?icon('arrow'):''}${delta>0?'+':''}${number(delta)} ${state.unit}<span class="sr-only"> since previous entry</span></span>`;}
-function machineCards() {let machines=state.machines.filter(m=>m.name.toLocaleLowerCase().includes(state.q.trim().toLocaleLowerCase()));machines.sort(state.sort==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>((entriesFor(b.id)[0]?.created)||b.created||0)-((entriesFor(a.id)[0]?.created)||a.created||0));return machines.map(m=>{const list=entriesFor(m.id),last=list[0];return `<article class="card machine"><div class="machine-visual">${photo(m.photo)?`<img src="${photo(m.photo)}" alt="${esc(m.name)}" width="640" height="360" loading="lazy" decoding="async">`:`<div class="placeholder">${icon('dumbbell')}</div>`}<span class="visual-label">${icon('dumbbell')}Machine</span><button class="icon-btn" data-action="edit-machine" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.name)}">${icon('more')}</button></div><div class="card-body"><h3><a class="machine-name" href="#/machine/${encodeURIComponent(m.id)}">${esc(m.name)}</a></h3><p class="entry-caption">${last?`${esc(dateLabel(last.date))}${last.reps?` · ${last.reps} reps`:''}`:'Ready for your first entry'}</p><div class="weight-row">${last?`<p class="weight">${number(convert(last.weight,last.unit))}<span>${state.unit}</span></p>${changeBadge(list)}`:'<p class="muted small">No weight logged yet</p>'}</div><div class="card-actions"><button class="btn primary" data-action="log" data-id="${esc(m.id)}">${icon('plus')}Log weight</button><a href="#/machine/${encodeURIComponent(m.id)}" class="btn history" aria-label="View ${esc(m.name)} history">${icon('history')}History</a></div></div></article>`;}).join('')||`<div class="empty"><div class="empty-icon">${icon('search')}</div><h2>No machines found</h2><p>Try a different name or clear your search.</p><button class="btn secondary" data-action="clear-search">Clear search</button></div>`;}
-function dashboard() {const start=new Date();start.setDate(start.getDate()-6);start.setHours(0,0,0,0);const days=new Set(state.entries.filter(e=>new Date(e.date+'T12:00:00')>=start&&e.date<=today()).map(e=>e.date)).size;const greeting=new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening';shell(`<section class="welcome"><div><p class="eyebrow">Your training, at a glance</p><h1>${greeting}, <span class="break">${esc(name())}</span></h1><p>Small steps. Stronger every session.</p></div><button class="btn primary" data-action="add-machine">${icon('plus')}Add <span class="add-label">machine</span></button></section><section class="stats" aria-label="Training summary">${[['dumbbell',state.machines.length,'Saved machines'],['history',state.entries.length,'Total entries'],['calendar',days,'Workout days · last 7 days']].map(([i,n,label])=>`<div class="stat"><span class="stat-icon">${icon(i)}</span><div><strong>${n}</strong><p>${label}</p></div></div>`).join('')}</section><section aria-labelledby="machines-title"><div class="section-heading"><h2 id="machines-title">Your machines <span class="count">${state.machines.length}</span></h2><span class="small muted">Make every rep count.</span></div>${state.machines.length?`<div class="toolbar"><div class="search">${icon('search')}<input class="field" id="search" type="search" aria-label="Search machines" placeholder="Search machines…" value="${esc(state.q)}"></div><label class="sr-only" for="sort">Sort machines</label><select class="sort" id="sort"><option value="recent" ${state.sort==='recent'?'selected':''}>Recently active</option><option value="name" ${state.sort==='name'?'selected':''}>Name: A to Z</option></select>${seg('unit',['kg','lbs'],state.unit)}</div><div class="grid" id="machine-grid">${machineCards()}</div>`:`<div class="empty"><div class="empty-icon">${icon('dumbbell')}</div><h2>Your next chapter starts here.</h2><p>Add your first gym machine and keep your weights, reps, and progress in one simple place.</p><button class="btn primary" data-action="add-machine">${icon('plus')}Add your first machine</button></div>`}</section><p class="footer">${icon('lock')}Your personal training log. Saved to your account.</p>`);}
-function progressChart(list) {if(list.length<2)return '<p class="chart-empty">Log two entries to see your progress.</p>';const points=[...list].reverse(),values=points.map(e=>convert(e.weight,e.unit));let min=Infinity,max=-Infinity;for(const v of values){min=Math.min(v,min);max=Math.max(v,max);}const pad=Math.max((max-min)*.2,1);min=Math.max(0,min-pad);max+=pad;const W=600,H=220,L=46,R=16,T=15,B=32;const X=i=>L+i*(W-L-R)/(points.length-1);const Y=v=>T+(max-v)*(H-T-B)/(max-min);const line=values.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(2)},${Y(v).toFixed(2)}`).join(' ');return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Weight progress in ${state.unit}</title><desc id="chart-desc">${points.length} entries, from ${esc(dateLabel(points[0].date,true))} to ${esc(dateLabel(points.at(-1).date,true))}. All values are listed in the history below. Points are ordered by date.</desc>${[0,1,2,3].map(i=>{const v=min+(max-min)*i/3,y=Y(v);return `<path d="M${L} ${y}H${W-R}" stroke="var(--border)" stroke-dasharray="4 5"/><text x="${L-9}" y="${y+4}" text-anchor="end" fill="var(--muted)" font-size="11">${number(v)}</text>`;}).join('')}<path d="${line} L${W-R} ${H-B} L${L} ${H-B}Z" fill="var(--tint)"/><path d="${line}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${values.length<100?values.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"><title>${esc(dateLabel(points[i].date,true))}: ${number(v)} ${state.unit}</title></circle>`).join(''):''}<text x="${L}" y="${H-5}" fill="var(--muted)" font-size="11">${esc(dateLabel(points[0].date))}</text><text x="${W-R}" y="${H-5}" text-anchor="end" fill="var(--muted)" font-size="11">${esc(dateLabel(points.at(-1).date))}</text></svg>`;}
-function detail(id) {const m=state.machines.find(m=>m.id===id);if(!m){shell('<div class="empty"><h1>Machine not found</h1><p>It may have been removed.</p><a class="btn primary" href="#/">Back to machines</a></div>');return;}const list=entriesFor(id),last=list[0];let best=0;for(const e of list)best=Math.max(best,convert(e.weight,e.unit));shell(`<a href="#/" class="row small muted">${icon('back')}All machines</a><div class="welcome detail-heading"><div><p class="eyebrow">Your progress</p><h1 class="break">${esc(m.name)}</h1></div><button class="btn secondary" data-action="edit-machine" data-id="${esc(id)}">${icon('edit')}Edit machine</button></div><div class="detail-grid"><section class="card panel"><div class="row between wrap"><h2>Progress over time</h2>${seg('unit',['kg','lbs'],state.unit)}</div><div class="chart">${progressChart(list)}</div></section><section class="card panel">${photo(m.photo)?`<img class="detail-image" src="${photo(m.photo)}" alt="${esc(m.name)}">`:''}<p class="eyebrow">Latest weight</p><div class="row between wrap mt">${last?`<p class="weight">${number(convert(last.weight,last.unit))}<span>${state.unit}</span></p>${changeBadge(list)}`:'<p class="muted">No entries yet</p>'}</div>${last?`<p class="small muted mt">${esc(dateLabel(last.date,true))}${last.reps?` · ${last.reps} reps`:''}</p>`:''}<div class="detail-summary"><div><span class="muted small">Best weight</span><strong>${last?number(best)+' '+state.unit:'—'}</strong></div><div><span class="muted small">Entries</span><strong>${list.length}</strong></div><div><span class="muted small">Since start</span><strong>${list.length>1?`${convert(last.weight,last.unit)-convert(list.at(-1).weight,list.at(-1).unit)>0?'+':''}${number(convert(last.weight,last.unit)-convert(list.at(-1).weight,list.at(-1).unit))} ${state.unit}`:'—'}</strong></div></div><button class="btn primary full mt" data-action="log" data-id="${esc(id)}">${icon('plus')}Log weight</button></section><section class="card panel history-panel"><h2>Weight history <span class="count">${list.length}</span></h2>${list.length?`<div class="history-row history-head" aria-hidden="true"><span>Date</span><span>Weight</span><span>Reps</span><span></span></div>${list.map(e=>`<div class="history-row"><span>${esc(dateLabel(e.date,true))}</span><strong>${number(convert(e.weight,e.unit))} ${state.unit}${Math.abs(convert(e.weight,e.unit)-best)<.00001?'<span class="pr">PR</span>':''}${e.unit!==state.unit?`<span class="muted small" style="display:block;font-weight:400">${number(e.weight)} ${e.unit} recorded</span>`:''}</strong><span class="muted">${e.reps??'—'}</span><button class="icon-btn" data-action="edit-entry" data-id="${esc(e.id)}" aria-label="Edit entry from ${esc(dateLabel(e.date,true))}">${icon('edit')}</button>${e.note?`<p class="note">${esc(e.note)}</p>`:''}</div>`).join('')}`:'<p class="muted small mt">Your saved entries will appear here.</p>'}</section></div>`);}
- function profile() {shell(`<div class="welcome"><div><p class="eyebrow">Make it yours</p><h1>Your profile</h1><p>A few preferences. A tracker that feels like you.</p></div></div><div class="profile-grid"><div class="stack"><section class="card panel"><div class="row mb">${avatar(true)}<div class="grow"><h2 class="break profile-title">${esc(name())}</h2><p class="muted small">@${esc(state.user.email.split('@')[0])}</p></div></div><input id="avatar-file" type="file" accept="image/*" hidden><div class="row wrap mb"><button class="btn secondary" data-action="avatar">${icon('camera')}Change photo</button>${photo(state.profile.photo)?'<button class="btn secondary" data-action="remove-avatar">Remove</button>':''}</div><form id="name-form"><div><label class="label" for="display-name">Display name</label><input class="field" id="display-name" name="displayName" value="${esc(name())}" autocomplete="nickname" maxlength="30" required></div><button class="btn primary" type="submit">Save changes</button></form></section><section class="card panel"><p class="eyebrow">Appearance</p><h2>A little more you.</h2><div class="setting"><span class="setting-title">Theme</span>${seg('theme',['auto','light','dark'],state.theme)}</div><div class="setting"><span class="setting-title">Accent color</span><div class="swatches" role="group" aria-label="Accent color">${Object.entries(accents).map(([key,color])=>`<button class="swatch" data-action="accent" data-value="${key}" aria-label="${key}" aria-pressed="${state.accent===key}"><span style="background:${color}">${state.accent===key?icon('check'):''}</span></button>`).join('')}</div></div><div class="setting"><div><p class="setting-title">Weight units</p><p class="muted small">Original entries are preserved.</p></div>${seg('unit',['kg','lbs'],state.unit)}</div></section></div><div class="stack"><section class="card panel"><p class="eyebrow">Account security</p><h2>Change password</h2><form id="password-form" class="mt"><div><label class="label" for="current-password">Current password</label><input class="field" id="current-password" type="password" autocomplete="current-password" required></div><div><label class="label" for="new-password">New password</label><input class="field" id="new-password" type="password" minlength="8" autocomplete="new-password" required><p class="helper">Use at least 8 characters. Username accounts do not support email recovery.</p></div><button class="btn secondary">Update password</button></form></section><section class="card panel"><p class="eyebrow">Your data</p><h2>Take your progress with you.</h2><p>Download your weights, reps, and notes as a spreadsheet.</p><button class="btn secondary full mt" data-action="export">${icon('download')}Export CSV</button></section><section class="card panel"><h2>See you next session.</h2><p>Your progress will be here when you get back.</p><button class="btn secondary full mt" data-action="logout">${icon('logout')}Sign out</button></section><section class="card panel danger-panel"><h2>Delete account</h2><p>Permanently delete your profile, machines, photos, and entries. This cannot be undone.</p><button class="btn danger full mt" data-action="delete-account">${icon('trash')}Delete account</button></section></div></div>`,'profile');}
- function authView() {const signup=state.mode==='signup';app.innerHTML=`<div class="auth-layout"><aside class="auth-story">${brand()}<div><p class="eyebrow">Keep showing up.</p><h1>Your progress.<br>One lift<br><span>at a time.</span></h1><p class="intro">Remember your last weight. Find your next best. A simple space for getting stronger.</p><div class="auth-illustration" aria-hidden="true"><div class="row between"><div class="row"><span class="stat-icon">${icon('dumbbell')}</span><div><h3>Chest press</h3><p class="muted small">A little stronger every week</p></div></div><span class="change">${icon('arrow')}+5 kg</span></div><svg class="spark" viewBox="0 0 330 60"><path d="M0 55 48 44 90 48 145 30 191 34 235 19 280 23 330 4" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 55 48 44 90 48 145 30 191 34 235 19 280 23 330 4V60H0Z" fill="var(--tint)"/></svg></div></div><p class="footer">${icon('shield')}Simple by design. Personal by default.</p></aside><main id="main" class="auth-main"><div class="auth-box"><p class="eyebrow">Your next session starts here</p><h2>${signup?'A fresh start.':'Welcome back.'}</h2><p>${signup?'Create an account and start building your progress.':'Sign in and pick up where you left off.'}</p><div class="seg mb" role="group" aria-label="Account access"><button data-action="auth-mode" data-value="login" aria-pressed="${!signup}">Sign in</button><button data-action="auth-mode" data-value="signup" aria-pressed="${signup}">Create account</button></div><form id="auth-form"><div><label class="label" for="username">Username</label><input id="username" class="field" placeholder="Your username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_.\-]{3,20}" title="3–20 letters, numbers, dots, underscores, or hyphens" minlength="3" maxlength="20" required></div><div><label class="label" for="password">Password</label><div class="password-wrap"><input id="password" class="field" type="password" placeholder="${signup?'At least 8 characters':'Your password'}" autocomplete="${signup?'new-password':'current-password'}" ${signup?'minlength="8"':''} required><button class="icon-btn" type="button" data-action="toggle-password" aria-label="Show password" aria-pressed="false">${icon('eye')}</button></div>${signup?'<p class="helper">Keep your password somewhere safe. Email recovery is unavailable for username accounts.</p>':''}</div><p id="auth-error" class="form-error" role="alert" hidden></p><button class="btn primary full" ${!backend?'disabled':''}>${signup?'Create account':'Sign in'}${icon('arrow')}</button></form>${!backend?'<p class="helper mt">Account services could not be reached. Check your connection and reload.</p><button class="btn secondary full mt" data-action="retry">Retry connection</button>':''}<p class="auth-bottom">${icon('lock')}<span>No email required. Your own space to track.</span></p></div></main></div>`;}
- function render() {if(!state.ready){return;}if(!state.user){authView();return;}if(!state.loaded&&!state.error){app.innerHTML='<main id="main" class="boot"><span class="spinner" aria-hidden="true"></span><h1>Loading your progress…</h1></main>';return;}let parts=location.hash.slice(1).split('/').filter(Boolean);if(parts[0]==='profile')profile();else if(parts[0]==='machine'&&parts[1]){try{detail(decodeURIComponent(parts[1]));}catch{dashboard();}}else dashboard();}
-/* Dialogs: focus trapping, background isolation, cleanup, and focus restoration. */
-let returnFocus,dialogCleanup;
-function closeModal() {const root=$('#modal-root');if(root.hidden)return;dialogCleanup?.();dialogCleanup=null;root.hidden=true;root.innerHTML='';app.inert=false;app.removeAttribute('aria-hidden');document.body.style.overflow='';if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});else $('.main a,.main button,.brand')?.focus({preventScroll:true});}
-function modal(title,subtitle,content,mount) {const root=$('#modal-root');if(!root.hidden){dialogCleanup?.();dialogCleanup=null;}else returnFocus=document.activeElement;root.className='modal-root';root.hidden=false;root.innerHTML=`<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"><div class="dialog-header"><div><h2 id="dialog-title">${esc(title)}</h2>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div><button type="button" class="icon-btn" data-close aria-label="Close dialog">${icon('close')}</button></div>${content}</section>`;document.body.style.overflow='hidden';$('.dialog',root).focus({preventScroll:true});app.inert=true;app.setAttribute('aria-hidden','true');root.onclick=e=>{if(e.target===root||e.target.closest('[data-close]'))closeModal();};dialogCleanup=mount?.($('.dialog',root));}
-document.addEventListener('keydown',e=>{const root=$('#modal-root');if(root.hidden)return;if(e.key==='Escape'){e.preventDefault();closeModal();}if(e.key==='Tab'){const nodes=[...root.querySelectorAll('button:not(:disabled),input:not(:disabled):not([type=hidden]),select,textarea,a[href]')].filter(n=>n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(!first){e.preventDefault();return;}if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('.dialog',root))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===$('.dialog',root))){e.preventDefault();first.focus();}}});
-function confirmAction({title,text,label='Delete',password=false,action}) {modal(title,text,`<form id="confirm-form" class="form-stack">${password?'<div><label class="label" for="confirm-password">Current password</label><input id="confirm-password" class="field" type="password" autocomplete="current-password" required></div>':''}<p class="form-error" id="dialog-error" role="alert" hidden></p><div class="form-columns"><button class="btn secondary" type="button" data-close>Cancel</button><button class="btn danger">${esc(label)}</button></div></form>`,sh=>{$('#confirm-form',sh).onsubmit=async e=>{e.preventDefault();const btn=e.submitter;busy(btn,true);try{await action($('#confirm-password',sh)?.value);closeModal();}catch(err){$('#dialog-error',sh).hidden=false;$('#dialog-error',sh).textContent=message(err);busy(btn,false);}};});}
-async function imageData(file,avatarMode=false) {if(!file.type.startsWith('image/'))throw Error('Choose a JPEG, PNG, or other supported image.');if(file.size>20*1024*1024)throw Error('Choose an image smaller than 20 MB.');const url=URL.createObjectURL(file);try{const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Could not read this image. Try a JPEG or PNG.'));i.src=url;});const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)throw Error('This image is empty.');const c=document.createElement('canvas'),size=avatarMode?256:800,scale=Math.min(1,size/Math.max(w,h));c.width=avatarMode?256:Math.max(1,Math.round(w*scale));c.height=avatarMode?256:Math.max(1,Math.round(h*scale));const x=c.getContext('2d');if(!x)throw Error('Image processing is unavailable in this browser.');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(avatarMode){const side=Math.min(w,h);x.drawImage(img,(w-side)/2,(h-side)/2,side,side,0,0,256,256);}else x.drawImage(img,0,0,c.width,c.height);for(const quality of [.78,.6,.42]){const data=c.toDataURL('image/jpeg',quality);if(data.length<300000)return data;}throw Error('This image is too detailed. Try a smaller photo.');}finally{URL.revokeObjectURL(url);}}
-function machineModal(m) {let selected=null,previewURL;modal(m?'Edit machine':'Add a machine','Give it a name. Make it easy to find next time.',`<form id="machine-form" class="form-stack"><div><label for="machine-name" class="label">Machine name</label><input class="field" id="machine-name" placeholder="e.g. Chest press" value="${esc(m?.name||'')}" maxlength="60" required></div><div><span class="label">Photo <span class="muted">(optional)</span></span><div id="photo-preview" class="upload-preview">${photo(m?.photo)?`<img src="${photo(m.photo)}" alt="Machine preview">`:`<div>${icon('image')}Make it familiar.</div>`}</div><div class="upload-actions"><button class="btn secondary" type="button" id="camera-button">${icon('camera')}Take photo</button><button class="btn secondary" type="button" id="library-button">${icon('image')}Choose photo</button></div><input type="file" id="camera-input" accept="image/*" capture="environment" hidden><input type="file" id="library-input" accept="image/*" hidden><p class="helper">JPEG, PNG, and supported image formats · up to 20 MB</p></div><p id="dialog-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="btn primary">${m?'Save changes':'Add machine'}</button>${m?'<button class="btn danger" type="button" id="delete-machine">Delete machine</button>':''}</div></form>`,sh=>{for(const kind of ['camera','library']){$('#'+kind+'-button',sh).onclick=()=>$('#'+kind+'-input',sh).click();$('#'+kind+'-input',sh).onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')||f.size>20*1024*1024){toast('Choose an image smaller than 20 MB.');return;}selected=f;if(previewURL)URL.revokeObjectURL(previewURL);previewURL=URL.createObjectURL(f);$('#photo-preview',sh).innerHTML=`<img src="${previewURL}" alt="Selected machine photo">`;};}$('#machine-form',sh).onsubmit=async e=>{e.preventDefault();const n=$('#machine-name',sh).value.trim();if(!n)return $('#machine-name',sh).focus();busy(e.submitter,true);try{const payload={name:n};if(selected)payload.photo=await imageData(selected);await saveRecord('machines',m?.id,payload);closeModal();toast(m?'Machine updated.':'Your machine is ready.');}catch(err){$('#dialog-error',sh).textContent=message(err);$('#dialog-error',sh).hidden=false;busy(e.submitter,false);}};if(m)$('#delete-machine',sh).onclick=()=>confirmAction({title:'Delete this machine?',text:'Its photo and all weight entries will also be permanently removed.',action:async()=>{await deleteMachine(m.id);location.hash='#/';toast('Machine deleted.');}});return()=>{if(previewURL)URL.revokeObjectURL(previewURL);};});}
-function entryModal(machineId,entry) {const m=state.machines.find(m=>m.id===machineId);if(!m)return;const previous=entry||entriesFor(machineId)[0];let unit=previous?.unit||validUnit(storage.get('wt_last_unit')||state.unit);modal(entry?'Edit weight':'Log weight',m.name,`<form id="entry-form" class="form-stack"><div><div class="row between mb"><label class="label" for="entry-weight" style="margin:0">Weight</label><div class="seg" role="group" aria-label="Recorded weight unit">${['kg','lbs'].map(u=>`<button type="button" data-entry-unit="${u}" aria-pressed="${unit===u}">${u}</button>`).join('')}</div></div><input class="field weight-input" id="entry-weight" type="number" inputmode="decimal" min="0.01" max="5000" step="any" placeholder="0" value="${previous?esc(previous.weight):''}" required><div class="step-buttons">${[-5,-2.5,2.5,5].map(n=>`<button class="btn tinted" type="button" data-step="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div></div><div class="form-columns"><div><label class="label" for="entry-reps">Reps <span class="muted">(optional)</span></label><input class="field" id="entry-reps" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="e.g. 10" value="${previous?.reps||''}"></div><div><label class="label" for="entry-date">Date</label><input class="field" id="entry-date" type="date" min="1900-01-01" max="${today()}" value="${entry?esc(entry.date):today()}" required></div></div><div><label class="label" for="entry-note">Note <span class="muted">(optional)</span></label><input class="field" id="entry-note" maxlength="120" placeholder="Seat 4, felt good…" value="${esc(entry?.note||'')}"></div><p id="dialog-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="btn primary">${entry?'Save changes':'Save weight'}${icon('check')}</button>${entry?'<button class="btn danger" type="button" id="delete-entry">Delete entry</button>':''}</div></form>`,sh=>{sh.querySelectorAll('[data-entry-unit]').forEach(b=>b.onclick=()=>{const newUnit=b.dataset.entryUnit;if(newUnit!==unit){const input=$('#entry-weight',sh);if(input.value&&Number.isFinite(input.valueAsNumber))input.value=round(convert(input.valueAsNumber,unit,newUnit));unit=newUnit;}sh.querySelectorAll('[data-entry-unit]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});sh.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const input=$('#entry-weight',sh);input.value=Math.min(5000,Math.max(0,round((input.valueAsNumber||0)+Number(b.dataset.step))));});$('#entry-form',sh).onsubmit=async e=>{e.preventDefault();const weight=$('#entry-weight',sh).valueAsNumber,repsString=$('#entry-reps',sh).value,reps=repsString?Number(repsString):null,date=$('#entry-date',sh).value;const error=$('#dialog-error',sh);const fail=text=>{error.textContent=text;error.hidden=false;};if(!Number.isFinite(weight)||weight<=0||weight>5000)return fail('Enter a weight above 0 and up to 5000.');if(reps!==null&&(!Number.isInteger(reps)||reps<1||reps>1000))return fail('Reps must be a whole number from 1 to 1000.');if(!validDate(date))return fail('Choose a valid date up to today.');busy(e.submitter,true);try{await saveRecord('entries',entry?.id,{machineId,weight,unit,reps,date,note:$('#entry-note',sh).value.trim().slice(0,120)});storage.set('wt_last_unit',unit);closeModal();toast(entry?'Entry updated.':'Another session in the books.');}catch(err){fail(message(err));busy(e.submitter,false);}};if(entry)$('#delete-entry',sh).onclick=()=>confirmAction({title:'Delete this entry?',text:'This weight entry will be permanently removed.',action:async()=>{await removeRecords([['entries',entry.id]]);toast('Entry deleted.');}});});}
-/* Firebase remains compatible with the supplied users/{uid}/machines and entries schema. */
-let backend=null,unsubscribers=[],subscriptionVersion=0;
-const config={apiKey:'AIzaSyACWgCWKocWuidkF9J_TSO717rkPDYSq1c',authDomain:'weight-track-9955f.firebaseapp.com',projectId:'weight-track-9955f',storageBucket:'weight-track-9955f.firebasestorage.app',messagingSenderId:'634146959196',appId:'1:634146959196:web:ebd96625d49c37cae8db99'};
-function detach(){subscriptionVersion++;unsubscribers.forEach(u=>u());unsubscribers=[];}
-let scheduled=false,renderDeferred=false;
-function scheduleRender(){if(app.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select')){renderDeferred=true;return;}if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;render();});}
-app.addEventListener('focusout',()=>queueMicrotask(()=>{if(renderDeferred&&!app.contains(document.activeElement)){renderDeferred=false;scheduleRender();}}));
-function attach(user){detach();state.loaded=false;state.error='';const version=subscriptionVersion,got=new Set();const {f,db}=backend;const fail=e=>{if(version!==subscriptionVersion)return;state.error=message(e);state.loaded=true;scheduleRender();};for(const kind of ['profile','machines','entries']){const ref=kind==='profile'?f.doc(db,'users',user.uid):f.collection(db,'users',user.uid,kind);unsubscribers.push(f.onSnapshot(ref,snapshot=>{if(version!==subscriptionVersion)return;if(kind==='profile')state.profile=snapshot.exists()?snapshot.data():{};else if(kind==='machines')state.machines=snapshot.docs.map(d=>({...d.data(),id:d.id})).filter(m=>typeof m.name==='string');else state.entries=snapshot.docs.map(d=>({...d.data(),id:d.id})).filter(e=>Number.isFinite(e.weight)&&e.weight>0&&['kg','lbs'].includes(e.unit)&&typeof e.date==='string'&&validDate(e.date));got.add(kind);state.loaded=got.size===3;state.error='';scheduleRender();},fail));}}
- async function init(){const fallback=setTimeout(()=>{if(!state.ready){state.ready=true;state.error='Account services took too long to load. Check your connection and retry.';render();}},9000);try{const [a,auth,f]=await Promise.all([import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')]);const fb=a.initializeApp(config);let instance;try{instance=auth.initializeAuth(fb,{persistence:[auth.indexedDBLocalPersistence,auth.browserLocalPersistence,auth.browserSessionPersistence]});}catch{instance=auth.getAuth(fb);}backend={auth:instance,a:auth,f,db:f.getFirestore(fb)};auth.onAuthStateChanged(instance,user=>{state.ready=true;state.user=user;state.profile={};state.machines=[];state.entries=[];state.error='';if(user)attach(user);else{detach();state.loaded=true;}render();},e=>{state.ready=true;state.error=message(e);render();});}catch(e){console.warn('Firebase could not load:',e);state.ready=true;state.error='Account services are unavailable. Check your internet connection and retry.';render();}finally{clearTimeout(fallback);}}
- async function saveRecord(kind,id,payload){const {f,db}=backend;if(id)await f.updateDoc(f.doc(db,'users',state.user.uid,kind,id),payload);else await f.addDoc(f.collection(db,'users',state.user.uid,kind),{...payload,created:Date.now()});}
- async function saveProfile(payload){const {f,db}=backend;await f.setDoc(f.doc(db,'users',state.user.uid),payload,{merge:true});}
- async function removeRecords(refs){const {f,db}=backend;const userId=state.user.uid;for(let i=0;i<refs.length;i+=400){const batch=f.writeBatch(db);for(const [kind,id] of refs.slice(i,i+400))batch.delete(f.doc(db,'users',userId,kind,id));await batch.commit();}}
-async function deleteMachine(id){await removeRecords([...entriesFor(id).map(e=>['entries',e.id]),['machines',id]]);}
-function exportCSV(){const names=new Map(state.machines.map(m=>[m.id,m.name]));const cell=v=>{let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const rows=[['Machine','Date','Weight','Unit','Reps','Note'],...[...state.entries].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[names.get(e.machineId)||'Removed machine',e.date,e.weight,e.unit,e.reps,e.note])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`weighttracker-${today()}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('Your export is ready.');}
- app.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id,value=b.dataset.value;try{if(action==='auth-mode'){const username=$('#username')?.value||'';state.mode=value;authView();$('#username').value=username;}else if(action==='toggle-password'){const input=$('#password'),show=input.type==='password';input.type=show?'text':'password';b.setAttribute('aria-label',show?'Hide password':'Show password');b.setAttribute('aria-pressed',String(show));}else if(action==='unit'){state.unit=validUnit(value);storage.set('wt_unit',state.unit);render();}else if(action==='theme'){state.theme=value;storage.set('wt_theme',value);theme();render();}else if(action==='accent'&&accents[value]){state.accent=value;storage.set('wt_accent',value);theme();render();}else if(action==='add-machine')machineModal();else if(action==='edit-machine')machineModal(state.machines.find(m=>m.id===id));else if(action==='log')entryModal(id);else if(action==='edit-entry'){const entry=state.entries.find(x=>x.id===id);if(entry)entryModal(entry.machineId,entry);}else if(action==='clear-search'){state.q='';render();$('#search')?.focus();}else if(action==='retry'){if(backend&&state.user){attach(state.user);render();}else location.reload();}else if(action==='export')exportCSV();else if(action==='avatar')$('#avatar-file').click();else if(action==='remove-avatar'){await saveProfile({photo:null});toast('Photo removed.');}else if(action==='logout'){await backend.a.signOut(backend.auth);closeModal();location.hash='#/';}else if(action==='delete-account')confirmAction({title:'Permanently delete your account?',text:'All machines, photos, and entries will be erased. Enter your current password to confirm.',label:'Delete forever',password:true,action:async password=>{const {a,auth,f,db}=backend,u=auth.currentUser;if(!state.loaded||state.error)throw Error('Wait until all data has loaded successfully before deleting your account.');await a.reauthenticateWithCredential(u,a.EmailAuthProvider.credential(u.email,password));const [machines,entries]=await Promise.all([f.getDocs(f.collection(db,'users',u.uid,'machines')),f.getDocs(f.collection(db,'users',u.uid,'entries'))]);await removeRecords([...entries.docs.map(d=>['entries',d.id]),...machines.docs.map(d=>['machines',d.id])]);await f.deleteDoc(f.doc(db,'users',u.uid));try{await a.deleteUser(u);}catch(err){throw Error('Your tracker data was removed, but the sign-in account could not be deleted. Please retry account deletion. '+message(err));}toast('Account deleted.');}});}catch(err){toast(message(err));}});
-app.addEventListener('submit',async e=>{e.preventDefault();const form=e.target,btn=e.submitter;if(btn?.disabled)return;if(form.id==='auth-form'){if(!backend)return;const username=$('#username').value.trim(),password=$('#password').value,error=$('#auth-error');error.hidden=true;if(!/^[A-Za-z0-9_.-]{3,20}$/.test(username)){error.hidden=false;error.textContent='Use 3–20 letters, numbers, dots, underscores, or hyphens.';return;}busy(btn,true);try{const {a,auth,f,db}=backend,email=username.toLowerCase()+'@users.weighttracker.app';if(state.mode==='signup'){if(password.length<8)throw Error('Use a password with at least 8 characters.');const credential=await a.createUserWithEmailAndPassword(auth,email,password);try{await f.setDoc(f.doc(db,'users',credential.user.uid),{username,displayName:username,created:Date.now()},{merge:true});}catch(err){toast('Account created. Your display name could not be saved yet. Update it in your profile.');}}else await a.signInWithEmailAndPassword(auth,email,password);}catch(err){if(error.isConnected){error.textContent=message(err);error.hidden=false;busy(btn,false);}else toast(message(err));}}else if(form.id==='name-form'){const displayName=$('#display-name').value.trim();if(!displayName)return;busy(btn,true);try{await saveProfile({displayName:displayName.slice(0,30)});toast('Looking good. Profile updated.');}catch(err){toast(message(err));}finally{busy(btn,false);}}else if(form.id==='password-form'){busy(btn,true);try{const {a,auth}=backend,u=auth.currentUser;await a.reauthenticateWithCredential(u,a.EmailAuthProvider.credential(u.email,$('#current-password').value));await a.updatePassword(u,$('#new-password').value);form.reset();toast('Password updated.');}catch(err){toast(message(err));}finally{busy(btn,false);}}});
-app.addEventListener('input',e=>{if(e.target.id==='search'){state.q=e.target.value;$('#machine-grid').innerHTML=machineCards();}});
-app.addEventListener('change',async e=>{if(e.target.id==='sort'){state.sort=e.target.value;$('#machine-grid').innerHTML=machineCards();}if(e.target.id==='avatar-file'){const file=e.target.files[0];e.target.value='';if(!file)return;try{await saveProfile({photo:await imageData(file,true)});toast('Profile photo updated.');}catch(err){toast(message(err));}}});
-window.addEventListener('hashchange',()=>{closeModal();window.scrollTo(0,0);render();});
-window.addEventListener('online',()=>{toast('You’re back online.');scheduleRender();});
-window.addEventListener('offline',()=>{toast('You’re offline. Account changes need a connection.');scheduleRender();});
-init();
+<noscript><p style="padding:24px;font-family:sans-serif">WeightTracker needs JavaScript. Please enable it and reload.</p></noscript>
+<div id="app" aria-live="polite"></div>
+<div id="sheetRoot"></div>
+<div id="toast" role="status" aria-live="polite"><div id="toastInner" class="px-4 py-3 rounded-2xl bg-gray-900 text-white text-sm font-medium shadow-xl"></div></div>
 
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+import {
+  initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider, deleteUser
+} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+import {
+  getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, writeBatch
+} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+window.__wtReady = true;
+
+/* ============ CONFIG ============ */
+const firebaseConfig = {
+  apiKey: "AIzaSyACWgCWKocWuidkF9J_TSO717rkPDYSq1c",
+  authDomain: "weight-track-9955f.firebaseapp.com",
+  projectId: "weight-track-9955f",
+  storageBucket: "weight-track-9955f.firebasestorage.app",
+  messagingSenderId: "634146959196",
+  appId: "1:634146959196:web:ebd96625d49c37cae8db99"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+let auth;
+try { auth = initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] }); }
+catch { auth = getAuth(fbApp); }
+const db = getFirestore(fbApp);
+
+const KG_PER_LB = 0.45359237;
+const USERNAME_RE = /^[a-zA-Z0-9_.-]{3,20}$/;
+const MIN_PW = 8;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+const validUnit = u => (u === 'kg' || u === 'lbs') ? u : null;
+
+const ACCENTS = { blue: '#2563EB', green: '#15803D', purple: '#7C3AED', orange: '#C2410C', pink: '#BE185D' };
+const ACCENT_KEYS = Object.keys(ACCENTS);
+const S = {
+  user: null, authReady: false, err: false, profile: null, machines: [], entries: [],
+  got: { m: false, e: false }, chart: null,
+  unit: validUnit(store.get('wt_unit')) || 'kg',
+  lastUnit: validUnit(store.get('wt_last_unit')), q: '',
+  accent: ACCENT_KEYS.includes(store.get('wt_accent')) ? store.get('wt_accent') : 'blue',
+  theme: ['auto', 'light', 'dark'].includes(store.get('wt_theme')) ? store.get('wt_theme') : 'auto'
+};
+const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+const isDark = () => S.theme === 'dark' || (S.theme === 'auto' && mq.matches);
+function applyTheme() {
+  const d = isDark();
+  document.documentElement.dataset.theme = d ? 'dark' : 'light';
+  document.documentElement.dataset.accent = S.accent;
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (meta) meta.content = d ? '#0B1120' : (getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#2563EB');
+}
+try { (mq.addEventListener ? mq.addEventListener('change', () => { applyTheme(); render(); }) : mq.addListener && mq.addListener(() => { applyTheme(); render(); })); } catch {}
+let authMode = 'login';
+let unsubs = [];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;' }[c]));
+const ICONS = {
+  plus: '<path d="M5 12h14M12 5v14"/>', minus: '<path d="M5 12h14"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  'chevron-left': '<path d="m15 18-6-6 6-6"/>', pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  'trending-down': '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/>',
+  'log-out': '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  'user-round': '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  dumbbell: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>'
+};
+const icons = () => {
+  document.querySelectorAll('i[data-lucide]').forEach(i => {
+    const p = ICONS[i.dataset.lucide]; if (!p) return;
+    const t = document.createElement('template');
+    t.innerHTML = `<svg class="lucide ${i.getAttribute('class') || ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="${i.getAttribute('style') || ''}">${p}</svg>`;
+    i.replaceWith(t.content.firstChild);
+  });
+};
+const round1 = n => Math.round(n * 10) / 10;
+const num = n => String(round1(n));
+const conv = (w, from, to) => from === to ? Number(w) : (from === 'kg' ? Number(w) / KG_PER_LB : Number(w) * KG_PER_LB);
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const fmtDate = (iso, year) => {
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d)) return esc(iso);
+  const showY = year || d.getFullYear() !== new Date().getFullYear();
+  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(showY ? { year: 'numeric' } : {}) });
+};
+const mkEmail = u => `${u.toLowerCase()}@users.weighttracker.app`;
+const loginName = () => S.user?.email?.split('@')[0] || 'user';
+const displayName = () => S.profile?.displayName || loginName();
+const initial = () => (Array.from(displayName())[0] || '?').toUpperCase();
+const loaded = () => S.got.m && S.got.e;
+const safePhoto = p => (typeof p === 'string' && p.startsWith('data:image/jpeg;base64,')) ? p : '';
+const avatar = (px, fs) => `<span style="width:${px}px;height:${px}px;font-size:${fs}px" class="rounded-full bg-primary-100 text-primary flex items-center justify-center font-extrabold overflow-hidden flex-shrink-0">${safePhoto(S.profile?.photo) ? `<img src="${safePhoto(S.profile.photo)}" alt="" style="width:100%;height:100%;object-fit:cover">` : esc(initial())}</span>`;
+const imgTag = (m, cls) => safePhoto(m.photo)
+  ? `<img src="${safePhoto(m.photo)}" alt="${esc(m.name)}" class="${cls}" loading="lazy" decoding="async" />`
+  : `<div class="noimg">No photo</div>`;
+
+let toastTimer;
+function toast(msg, isErr) {
+  const t = $('#toast'), inner = $('#toastInner');
+  inner.textContent = msg; inner.style.background = isErr ? '#B91C1C' : '#111827';
+  t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+function setBusy(btn, on) {
+  if (!btn) return;
+  if (on) { if (btn.dataset.t === undefined) btn.dataset.t = btn.innerHTML; btn.innerHTML = '<span class="spin"></span>'; btn.disabled = true; }
+  else { if (btn.dataset.t !== undefined) { btn.innerHTML = btn.dataset.t; delete btn.dataset.t; } btn.disabled = false; icons(); }
+}
+
+/* ---------- PWA ---------- */
+(function setupPWA() {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const x = c.getContext('2d');
+    x.fillStyle = '#2563EB'; x.fillRect(0, 0, 512, 512);
+    x.fillStyle = '#fff'; x.font = '800 230px Inter, -apple-system, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('WT', 256, 280);
+    const icon = c.toDataURL('image/png');
+    const add = (rel, href) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); };
+    add('apple-touch-icon', icon); add('icon', icon);
+    const manifest = { name: 'WeightTracker', short_name: 'WeightTracker', display: 'standalone', background_color: '#E8EAED', theme_color: '#2563EB',
+      start_url: location.origin + location.pathname, icons: [{ src: icon, sizes: '512x512', type: 'image/png', purpose: 'any' }] };
+    add('manifest', URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' })));
+  } catch (e) { console.warn('PWA setup skipped', e); }
+})();
+
+/* ---------- sheets ---------- */
+let lastFocus = null;
+function openSheet(html, onMount) {
+  const root = $('#sheetRoot');
+  if (!root.classList.contains('active')) lastFocus = document.activeElement;
+  root.innerHTML = `<div class="backdrop" data-close></div><div class="sheet" role="dialog" aria-modal="true" tabindex="-1">${html}</div>`;
+  root.classList.add('active');
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('open')));
+  root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeSheet()));
+  document.body.style.overflow = 'hidden';
+  icons();
+  const sh = root.querySelector('.sheet');
+  sh.focus({ preventScroll: true });
+  onMount && onMount(sh);
+}
+function closeSheet() {
+  const root = $('#sheetRoot');
+  if (!root.classList.contains('active')) return;
+  root.classList.remove('open'); document.body.style.overflow = '';
+  setTimeout(() => {
+    if (!root.classList.contains('open')) {
+      root.classList.remove('active'); root.innerHTML = '';
+      try { lastFocus && lastFocus.isConnected && lastFocus.focus({ preventScroll: true }); } catch {}
+    }
+  }, 300);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheetRoot').classList.contains('active')) closeSheet(); });
+
+function confirmSheet({ title, text, label, onConfirm, password }) {
+  openSheet(`
+    <div class="text-center space-y-4">
+      <div class="mx-auto w-16 h-16 rounded-full bg-red-50 text-red-600 flex items-center justify-center"><i data-lucide="trash-2" style="width:34px;height:34px"></i></div>
+      <h2 class="text-xl font-bold">${esc(title)}</h2>
+      <p class="text-sm text-gray-500">${esc(text)}</p>
+      ${password ? `<input id="cfPw" type="password" class="input mt-4" placeholder="Your password" autocomplete="current-password" />` : ''}
+      <div class="grid grid-cols-2 gap-3 mt-6">
+        <button data-close class="btn-ghost w-full">Cancel</button>
+        <button id="cfOk" class="btn-danger w-full">${esc(label)}</button>
+      </div>
+    </div>`, sh => {
+    $('#cfOk', sh).onclick = async e => {
+      const b = e.currentTarget, pw = password ? $('#cfPw', sh).value : null;
+      if (password && !pw) { toast('Enter your password', true); return; }
+      setBusy(b, true);
+      try { await onConfirm(pw); closeSheet(); } catch (err) { console.error(err); toast(authMsg(err), true); setBusy(b, false); }
+    };
+  });
+}
+
+/* ---------- Firestore refs + live listeners ---------- */
+const uid = () => S.user.uid;
+const machinesCol = () => collection(db, 'users', uid(), 'machines');
+const entriesCol = () => collection(db, 'users', uid(), 'entries');
+const profileDoc = () => doc(db, 'users', uid());
+
+let rafId = 0;
+function softRender() {
+  const a = document.activeElement;
+  if (a && app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  if (rafId) return;
+  rafId = requestAnimationFrame(() => { rafId = 0; render(); });
+}
+function listenErr(err) {
+  console.error(err);
+  S.err = true;
+  toast(err.code === 'permission-denied' ? 'Permission denied. Check your Firestore rules.' : (err.message || 'Sync error'), true);
+  render();
+}
+function attach(id) {
+  detach(); S.err = false;
+  unsubs.push(onSnapshot(doc(db, 'users', id), snap => { S.profile = snap.exists() ? snap.data() : null; softRender(); }, listenErr));
+  unsubs.push(onSnapshot(collection(db, 'users', id, 'machines'), snap => {
+    S.machines = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.created || 0) - (a.created || 0));
+    S.got.m = true; softRender();
+  }, listenErr));
+  unsubs.push(onSnapshot(collection(db, 'users', id, 'entries'), snap => {
+    S.entries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    S.got.e = true; softRender();
+  }, listenErr));
+}
+function detach() { unsubs.forEach(u => { try { u(); } catch {} }); unsubs = []; S.got = { m: false, e: false }; }
+
+async function batchDelete(refs) {
+  for (let i = 0; i < refs.length; i += 400) {
+    const b = writeBatch(db);
+    refs.slice(i, i + 400).forEach(r => b.delete(r));
+    await b.commit();
+  }
+}
+
+let idxFor = null, idxMap = new Map();
+const entriesFor = mid => {
+  if (idxFor !== S.entries) {
+    idxFor = S.entries; idxMap = new Map();
+    for (const e of S.entries) { let l = idxMap.get(e.machineId); if (!l) idxMap.set(e.machineId, l = []); l.push(e); }
+    idxMap.forEach(l => l.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.created || 0) - (a.created || 0)));
+  }
+  return idxMap.get(mid) || [];
+};
+const trend = list => list.length < 2 ? null : { delta: conv(list[0].weight, list[0].unit, S.unit) - conv(list[1].weight, list[1].unit, S.unit) };
+const showW = e => `${num(conv(e.weight, e.unit, S.unit))} ${S.unit}`;
+function chip(t) {
+  if (!t) return '';
+  const d = round1(t.delta);
+  if (d === 0) return `<span class="chip flat"><i data-lucide="minus"></i>No change</span>`;
+  return d > 0 ? `<span class="chip up"><i data-lucide="trending-up"></i>+${num(d)} ${S.unit}</span>`
+               : `<span class="chip down"><i data-lucide="trending-down"></i>${num(d)} ${S.unit}</span>`;
+}
+
+/* ---------- photo processing ---------- */
+function loadImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read that image. Try a JPEG or PNG.')); };
+    img.src = url;
+  });
+}
+async function photoToDataUrl(file) {
+  const img = await loadImage(file);
+  const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+  if (!w0 || !h0) throw new Error('Could not read that image.');
+  for (const [max, q] of [[800, .7], [640, .6], [480, .5]]) {
+    const r = Math.min(1, max / Math.max(w0, h0));
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w0 * r)); c.height = Math.max(1, Math.round(h0 * r));
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', q);
+    if (url.startsWith('data:image/jpeg') && url.length < 300000) return url;
+  }
+  throw new Error('That photo is too large. Try another one.');
+}
+async function avatarToDataUrl(file) {
+  const img = await loadImage(file);
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, side = Math.min(w, h);
+  if (!side) throw new Error('Could not read that image.');
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
+  x.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, 256, 256);
+  return c.toDataURL('image/jpeg', .82);
+}
+
+/* ---------- views ---------- */
+function navBar(active) {
+  return `<nav class="nav" aria-label="Main"><div class="max-w-5xl mx-auto flex">
+    <a href="#/" class="${active === 'home' ? 'on' : ''}" ${active === 'home' ? 'aria-current="page"' : ''}><i data-lucide="dumbbell"></i><span>Machines</span></a>
+    <a href="#/profile" class="${active === 'profile' ? 'on' : ''}" ${active === 'profile' ? 'aria-current="page"' : ''}><i data-lucide="user"></i><span>Profile</span></a>
+  </div></nav>`;
+}
+function unitSeg() {
+  return `<div class="seg" role="group" aria-label="Display unit"><button type="button" data-act="unit" data-unit="kg" aria-pressed="${S.unit === 'kg'}" class="${S.unit === 'kg' ? 'on' : ''}">kg</button><button type="button" data-act="unit" data-unit="lbs" aria-pressed="${S.unit === 'lbs'}" class="${S.unit === 'lbs' ? 'on' : ''}">lbs</button></div>`;
+}
+function themeSeg() {
+  return `<div class="seg" role="group" aria-label="Theme">${['auto', 'light', 'dark'].map(t => `<button type="button" data-act="theme" data-theme="${t}" aria-pressed="${S.theme === t}" class="${S.theme === t ? 'on' : ''}" style="padding:0 12px">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>`;
+}
+function authView() {
+  const login = authMode === 'login';
+  app.innerHTML = `
+  <main class="min-h-screen flex flex-col justify-center px-5 py-10 max-w-md mx-auto fade-in">
+    <div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center" style="box-shadow:0 10px 24px rgba(var(--color-primary-rgb),0.35)"><i data-lucide="dumbbell" style="width:30px;height:30px"></i></div>
+    <h1 class="text-3xl font-extrabold text-center text-primary tracking-tight mb-1">WeightTracker</h1>
+    <p class="text-center text-gray-500 mb-8">A simple place to keep track of your gym progress.</p>
+    <div class="card p-6">
+      <div class="seg w-full mb-6 flex">
+        <button type="button" data-act="auth-mode" data-mode="login" class="flex-1 ${login ? 'on' : ''}">Log in</button>
+        <button type="button" data-act="auth-mode" data-mode="signup" class="flex-1 ${!login ? 'on' : ''}">Create account</button>
+      </div>
+      <form id="authForm" data-mode="${authMode}" class="space-y-4" novalidate>
+        <div>
+          <label class="lbl" for="aUser">Username</label>
+          <input id="aUser" class="input" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required maxlength="20" placeholder="e.g. alex91">
+        </div>
+        <div>
+          <label class="lbl" for="aPass">Password${login ? '' : ` <span class="font-normal text-gray-400">(min ${MIN_PW} characters)</span>`}</label>
+          <input id="aPass" type="password" class="input" autocomplete="${login ? 'current-password' : 'new-password'}" required>
+        </div>
+        <p id="authErr" class="text-sm text-red-600 hidden" role="alert"></p>
+        <button id="authBtn" class="btn-primary w-full">${login ? 'Log in' : 'Create account'}</button>
+      </form>
+    </div>
+    <p class="text-xs text-gray-500 text-center mt-4">No email needed. Your data is private to your account.</p>
+  </main>`;
+}
+function cardsHtml() {
+  const q = S.q.trim().toLowerCase();
+  const view = S.machines.filter(m => !q || String(m.name).toLowerCase().includes(q))
+    .map(m => ({ m, list: entriesFor(m.id) }))
+    .sort((a, b) => ((b.list[0]?.created) || b.m.created || 0) - ((a.list[0]?.created) || a.m.created || 0));
+  return view.map(({ m, list }, i) => {
+    const last = list[0];
+    return `
+    <article class="card card-in" style="animation-delay:${Math.min(i, 8) * 40}ms">
+      <div class="relative overflow-hidden">
+        <div data-act="open" data-id="${esc(m.id)}" style="cursor:pointer">${imgTag(m, 'w-full aspect-[4/3] object-cover block')}</div>
+        <button data-act="edit" data-id="${esc(m.id)}" class="icon-btn absolute top-3 right-3" style="background:rgba(255,255,255,.92)" aria-label="Edit ${esc(m.name)}"><i data-lucide="pencil"></i></button>
+      </div>
+      <div class="p-5">
+        <h3 class="text-lg font-bold truncate mb-1">${esc(m.name)}</h3>
+        <div class="flex items-end justify-between gap-2 mb-3 min-h-[52px]">
+          ${last ? `<div><div class="text-3xl font-extrabold text-primary leading-tight">${showW(last)}</div>
+                    <div class="text-sm text-gray-500">${last.reps ? esc(last.reps) + ' reps · ' : ''}${fmtDate(last.date)}</div></div>${chip(trend(list))}`
+                 : `<div class="text-gray-500 text-sm py-3">No entries yet</div>`}
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button data-act="log" data-id="${esc(m.id)}" class="btn-primary"><i data-lucide="plus"></i>Add entry</button>
+          <button data-act="open" data-id="${esc(m.id)}" class="btn-ghost"><i data-lucide="history"></i>History</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('') || `<p class="col-span-full text-center text-gray-500 py-12">No machines match that search.</p>`;
+}
+function dashboardView() {
+  const cards = cardsHtml();
+  const wk = new Date(); wk.setDate(wk.getDate() - 6); wk.setMinutes(wk.getMinutes() - wk.getTimezoneOffset());
+  const wkIso = wk.toISOString().slice(0, 10);
+  const days = new Set(S.entries.filter(e => e.date >= wkIso).map(e => e.date)).size;
+  app.innerHTML = `
+  <header class="topbar"><div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#/" data-act="home" aria-label="WeightTracker – go to Machines" class="no-underline"><h1 class="text-xl font-extrabold text-primary tracking-tight">WeightTracker</h1></a>
+    <div class="flex items-center gap-3">
+      <a href="#/profile" aria-label="Profile" class="block no-underline">${avatar(44, 16)}</a>
+      <button data-act="add" class="plus-btn" aria-label="Add machine"><i data-lucide="plus"></i></button>
+    </div>
+  </div></header>
+  <main class="max-w-5xl mx-auto px-4 pt-5 pb-32 fade-in">
+    <div class="flex items-center justify-between mb-5 gap-3">
+      <div class="min-w-0"><h2 class="text-2xl font-bold break-words">Your machines</h2><p class="text-sm text-gray-500">${S.machines.length} saved machine${S.machines.length === 1 ? '' : 's'} · ${days} workout day${days === 1 ? '' : 's'} this week</p></div>
+      ${unitSeg()}
+    </div>
+    ${S.machines.length >= 1 ? `<input id="search" type="search" class="input mb-5" placeholder="Search your machines..." aria-label="Search machines" value="${esc(S.q)}" />` : ''}
+    ${S.machines.length ? `<div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>` : `
+      <div class="card p-10 text-center">
+        <div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-primary-100 text-primary flex items-center justify-center"><i data-lucide="dumbbell" style="width:30px;height:30px"></i></div>
+        <h3 class="text-xl font-bold">Start your machine list</h3>
+        <p class="text-gray-500 mt-1 mb-5">Add a machine photo, then save the weights and reps you use.</p>
+        <button data-act="add" class="btn-primary"><i data-lucide="plus"></i>Add machine</button>
+      </div>`}
+  </main>
+  ${navBar('home')}`;
+}
+function machineView(id) {
+  const m = S.machines.find(x => x.id === id);
+  if (!m) { location.replace('#/'); return; }
+  const list = entriesFor(id), last = list[0];
+  const ws = list.map(e => conv(e.weight, e.unit, S.unit));
+  const best = ws.length ? Math.max(...ws) : 0, prIdx = ws.lastIndexOf(best);
+  const since = ws.length > 1 ? round1(ws[0] - ws[ws.length - 1]) : 0;
+  const rows = list.map((e, i) => {
+    const prev = list[i + 1];
+    let arrow = '';
+    if (prev) {
+      const d = round1(conv(e.weight, e.unit, S.unit) - conv(prev.weight, prev.unit, S.unit));
+      arrow = d > 0 ? `<span class="text-green-600"><i data-lucide="trending-up" style="width:16px;height:16px"></i></span>`
+            : d < 0 ? `<span class="text-red-600"><i data-lucide="trending-down" style="width:16px;height:16px"></i></span>`
+            : `<span class="text-gray-400"><i data-lucide="minus" style="width:16px;height:16px"></i></span>`;
+    }
+    return `
+    <div class="grid grid-cols-[1.1fr_1.3fr_.7fr_auto] items-center gap-2 py-3 border-t border-gray-100">
+      <div class="text-sm text-gray-600">${fmtDate(e.date, true)}${e.note ? `<div class="text-xs text-gray-500 break-words mt-1">${esc(e.note)}</div>` : ''}</div>
+      <div><div class="font-bold flex items-center gap-1.5">${showW(e)} ${arrow}${i === prIdx && list.length > 1 ? '<span class="chip up" style="padding:2px 8px;font-size:11px">PR</span>' : ''}</div>
+        ${e.unit !== S.unit ? `<div class="text-xs text-gray-500">recorded ${num(e.weight)} ${esc(e.unit)}</div>` : ''}</div>
+      <div class="text-sm text-gray-600">${e.reps ? esc(e.reps) + ' reps' : '—'}</div>
+      <button data-act="edit-entry" data-id="${esc(e.id)}" data-m="${esc(id)}" class="icon-btn" aria-label="Edit entry"><i data-lucide="pencil"></i></button>
+    </div>`;
+  }).join('');
+  app.innerHTML = `
+  <header class="topbar"><div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <button data-act="back" class="icon-btn" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+    <h1 class="text-lg font-bold truncate flex-1 text-center">${esc(m.name)}</h1>
+    <button data-act="edit" data-id="${esc(id)}" class="icon-btn" aria-label="Edit machine"><i data-lucide="pencil"></i></button>
+  </div></header>
+  <main class="max-w-3xl mx-auto px-4 pt-4 pb-32 space-y-4 fade-in">
+    <div class="card">${imgTag(m, 'w-full max-h-[340px] object-cover block')}</div>
+    <div class="card p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div><div class="text-sm font-semibold text-gray-500">Latest weight</div>
+          ${last ? `<div class="text-4xl font-extrabold text-primary">${showW(last)}</div>
+                    <div class="text-sm text-gray-500 mt-0.5">${last.reps ? esc(last.reps) + ' reps · ' : ''}${fmtDate(last.date, true)}</div>`
+                 : `<div class="text-gray-500 mt-1">No entries yet</div>`}</div>
+        <div class="flex flex-col items-end gap-2">${unitSeg()}${chip(trend(list))}</div>
+      </div>
+      ${list.length > 1 ? `<div class="grid grid-cols-3 gap-2 mt-4 text-center">
+        <div class="rounded-2xl bg-primary-50 p-3"><div class="text-xs font-semibold text-gray-500">Best</div><div class="font-extrabold text-primary">${num(best)} ${S.unit}</div></div>
+        <div class="rounded-2xl bg-primary-50 p-3"><div class="text-xs font-semibold text-gray-500">Logged</div><div class="font-extrabold text-primary">${list.length}×</div></div>
+        <div class="rounded-2xl bg-primary-50 p-3"><div class="text-xs font-semibold text-gray-500">Since start</div><div class="font-extrabold ${since >= 0 ? 'text-green-600' : 'text-red-600'}">${since > 0 ? '+' : ''}${num(since)} ${S.unit}</div></div></div>` : ''}
+      <button data-act="log" data-id="${esc(id)}" class="btn-primary w-full mt-4"><i data-lucide="plus"></i>Add a new entry</button>
+    </div>
+    <div class="card p-5">
+      <h2 class="font-bold text-lg mb-3">Progress over time</h2>
+      <div class="chart-wrap">${list.length >= 2 ? `<div id="chart" style="min-height:220px"></div>`
+        : `<p class="text-sm text-gray-500 py-6 text-center">Add another entry to see your progress chart.</p>`}</div>
+    </div>
+    <div class="card p-5 pt-0">
+      <h2 class="font-bold text-lg mb-3">History</h2>
+      ${list.length ? `<div class="grid grid-cols-[1.1fr_1.3fr_.7fr_auto] gap-2 text-xs font-semibold text-gray-500 uppercase pb-3"><div>Date</div><div>Weight</div><div>Reps</div><div style="width:44px"></div></div>${rows}`
+        : `<p class="text-sm text-gray-500 py-8 text-center">No entries yet.</p>`}
+    </div>
+  </main>
+  ${navBar('home')}`;
+  if (list.length >= 2) drawChart(list);
+}
+let chartList = null;
+function drawChart(list) {
+  const box = $('#chart'); if (!box) return;
+  chartList = list;
+  const W = Math.max(260, box.clientWidth || 320), H = 220, L = 42, R = 14, T = 14, B = 30;
+  const asc = [...list].reverse(), v = asc.map(e => round1(conv(e.weight, e.unit, S.unit)));
+  let lo = Math.min(...v), hi = Math.max(...v);
+  const pad = ((hi - lo) || Math.max(hi * .1, 1)) * .15; lo = Math.max(0, lo - pad); hi += pad;
+  const X = i => L + i * (W - L - R) / (asc.length - 1), Y = x => T + (hi - x) * (H - T - B) / (hi - lo);
+  const pts = v.map((x, i) => [X(i), Y(x)]);
+  const line = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
+  const area = `${line}L${pts[pts.length - 1][0].toFixed(1)} ${H - B}L${pts[0][0].toFixed(1)} ${H - B}Z`;
+  const tx = 'font-size:11px;fill:currentColor;opacity:.6';
+  const grid = [0, 1, 2, 3].map(k => { const val = hi - k * (hi - lo) / 3, y = Y(val).toFixed(1);
+    return `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" style="stroke:currentColor;opacity:.12"/><text x="${L - 6}" y="${+y + 4}" text-anchor="end" style="${tx}">${round1(val)}</text>`; }).join('');
+  const step = Math.ceil(asc.length / 5), show = new Set();
+  for (let i = asc.length - 1; i >= 0; i -= step) show.add(i);
+  const xl = asc.map((e, i) => show.has(i) ? `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === asc.length - 1 ? 'end' : i === 0 ? 'start' : 'middle'}" style="${tx}">${fmtDate(e.date)}</text>` : '').join('');
+  const dots = pts.map((q, i) => { const e = asc[i];
+    return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5" style="fill:var(--card-bg);stroke:var(--primary);stroke-width:3"><title>${fmtDate(e.date, true)}: ${v[i]} ${S.unit}${e.reps ? ' × ' + esc(e.reps) + ' reps' : ''}</title></circle>`; }).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Weight progress chart" style="display:block"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--primary);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--primary);stop-opacity:0"/></linearGradient></defs>${grid}<path d="${area}" style="fill:url(#cg)"/><path d="${line}" style="fill:none;stroke:var(--primary);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>${dots}${xl}</svg>`;
+}
+let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if ($('#chart') && chartList) drawChart(chartList); }, 200); });
+function profileView() {
+  const photo = safePhoto(S.profile?.photo);
+  app.innerHTML = `
+  <header class="topbar"><div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#/" data-act="home" class="text-xl font-extrabold text-primary tracking-tight no-underline" aria-label="WeightTracker – go to Machines">WeightTracker</a>
+    <span class="text-sm font-semibold text-gray-500">Account</span>
+  </div></header>
+  <main class="max-w-3xl mx-auto px-4 pt-5 pb-32 space-y-4 fade-in">
+    <div class="card p-6 text-center">
+      <div class="profile-avatar">${photo ? `<img class="avatar" src="${photo}" alt="Profile photo">` : esc(initial())}</div>
+      <h2 class="text-2xl font-bold mt-3 break-words">${esc(displayName())}</h2>
+      <p class="text-sm text-gray-500">Username: <b>${esc(loginName())}</b></p>
+      <p class="text-sm text-gray-500 mt-1">${S.machines.length} machine${S.machines.length === 1 ? '' : 's'} · ${S.entries.length} saved entr${S.entries.length === 1 ? 'y' : 'ies'}</p>
+      <input id="inAvatar" type="file" accept="image/*" hidden />
+      <div class="grid grid-cols-2 gap-2 mt-5">
+        <button data-act="avatar" class="btn-primary"><i data-lucide="camera"></i>Change photo</button>
+        <button data-act="avatar-remove" class="btn-ghost" ${photo ? '' : 'disabled'}><i data-lucide="user-round"></i>Remove photo</button>
+      </div>
+    </div>
+    <form id="nameForm" class="card p-5 space-y-3">
+      <div>
+        <p class="section-kicker">Personal details</p>
+        <h3 class="font-bold text-lg mt-1">Display name</h3>
+      </div>
+      <p class="text-sm text-gray-500">Choose the name shown on your profile.</p>
+      <input id="pName" class="input" aria-label="Display name" value="${esc(displayName())}" required maxlength="30" autocomplete="nickname" placeholder="Your display name" />
+      <button class="btn-primary w-full">Save display name</button>
+    </form>
+    <div class="card p-5 space-y-4">
+      <div>
+        <p class="section-kicker">Appearance</p>
+        <h3 class="font-bold text-lg mt-1">Theme &amp; color</h3>
+      </div>
+      <div class="flex items-center justify-between gap-3"><span class="text-sm text-gray-500">Mode</span>${themeSeg()}</div>
+      <div class="flex items-center justify-between gap-3"><span class="text-sm text-gray-500">Accent</span>
+        <div class="flex gap-3" role="group" aria-label="Accent color">${ACCENT_KEYS.map(k => `<button type="button" data-act="accent" data-accent="${k}" aria-label="${k}" aria-pressed="${S.accent === k}" class="swatch ${S.accent === k ? 'on' : ''}" style="background:${ACCENTS[k]};color:${ACCENTS[k]}"></button>`).join('')}</div></div>
+      <div class="flex items-center justify-between gap-3"><div><h3 class="font-bold">Weight units</h3><p class="text-sm text-gray-500">How weights appear in the app.</p></div>${unitSeg()}</div>
+    </div>
+    <form id="passForm" class="card p-5 space-y-3">
+      <div>
+        <p class="section-kicker">Security</p>
+        <h3 class="font-bold text-lg mt-1">Change password</h3>
+      </div>
+      <input id="pCur" type="password" class="input" placeholder="Current password" aria-label="Current password" autocomplete="current-password" required />
+      <input id="pPass" type="password" class="input" placeholder="New password (at least ${MIN_PW} characters)" aria-label="New password" autocomplete="new-password" required />
+      <button class="btn-primary w-full">Update password</button>
+    </form>
+    <div class="card p-5 space-y-3">
+      <div>
+        <p class="section-kicker">Your data</p>
+        <h3 class="font-bold text-lg mt-1">Export</h3>
+        <p class="text-sm text-gray-500 mt-1">Download all your weights as a spreadsheet (CSV).</p>
+      </div>
+      <button data-act="export" class="btn-ghost w-full"><i data-lucide="download"></i>Export weights</button>
+    </div>
+    <div class="card p-5 space-y-3">
+      <div>
+        <p class="section-kicker">Session</p>
+        <h3 class="font-bold text-lg mt-1">Sign out</h3>
+        <p class="text-sm text-gray-500 mt-1">You can sign back in whenever you need.</p>
+      </div>
+      <button data-act="logout" class="btn-ghost w-full"><i data-lucide="log-out"></i>Log out</button>
+    </div>
+    <div class="card del-card p-5 space-y-3">
+      <div>
+        <p class="section-kicker text-red-600">Permanent action</p>
+        <h3 class="font-bold text-lg mt-1 text-red-700">Delete account</h3>
+        <p class="text-sm text-gray-500 mt-1">Permanently removes your account, machine photos, and saved entries. This cannot be undone.</p>
+      </div>
+      <button data-act="delete-account" class="btn-danger w-full"><i data-lucide="trash-2"></i>Delete my account</button>
+    </div>
+  </main>
+  ${navBar('profile')}`;
+}
+function errorView() {
+  app.innerHTML = `<div class="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center">
+    <p class="font-semibold text-gray-700">We couldn't load your data. Check your connection, or your Firestore rules.</p>
+    <button data-act="reload" class="btn-primary">Reload</button>
+    <button data-act="logout" class="btn-ghost">Log out</button></div>`;
+}
+function render() {
+  try {
+    if (!S.authReady || (S.user && !loaded() && !S.err)) {
+      app.innerHTML = `<div class="min-h-screen flex flex-col items-center justify-center gap-3 text-gray-500 font-semibold"><span class="spin dark" style="width:32px;height:32px"></span>Getting your tracker ready…</div>`; return;
+    }
+    if (!S.user) { authView(); icons(); return; }
+    if (S.err && !loaded()) { errorView(); icons(); return; }
+    const parts = (location.hash.slice(1) || '/').split('/').filter(Boolean);
+    if (parts[0] === 'machine' && parts[1]) machineView(decodeURIComponent(parts[1]));
+    else if (parts[0] === 'profile') profileView();
+    else dashboardView();
+    icons();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center"><p class="font-semibold text-gray-700">Something went wrong.</p><button data-act="reload" class="btn-primary">Reload</button></div>`;
+  }
+}
+
+/* ---------- machine sheet (add / edit) ---------- */
+function machineSheet(machine) {
+  const editing = !!machine; let file = null, prevUrl = null;
+  openSheet(`
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-bold">${editing ? 'Edit machine' : 'Add machine'}</h2>
+      <button data-close class="icon-btn" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <label class="lbl" for="mName">Machine name</label>
+    <input id="mName" class="input" maxlength="60" placeholder="e.g. Chest Press" value="${esc(machine?.name || '')}" />
+    <label class="lbl mt-4">Photo ${editing ? '' : '<span class="text-red-500">*</span>'}</label>
+    <div id="mPrev" class="preview ${editing && safePhoto(machine.photo) ? 'has' : ''}">${editing && safePhoto(machine.photo) ? `<img src="${safePhoto(machine.photo)}" alt="Machine photo">` : 'A photo is required.<br>Take one or choose from your library.'}</div>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <button type="button" id="btnCam" class="btn-ghost"><i data-lucide="camera"></i>Take Photo</button>
+      <button type="button" id="btnLib" class="btn-ghost"><i data-lucide="image"></i>Library</button>
+    </div>
+    <input id="inCam" type="file" accept="image/*" capture="environment" hidden />
+    <input id="inLib" type="file" accept="image/*" hidden />
+    <button id="mSave" class="btn-primary w-full mt-5">${editing ? 'Save changes' : 'Add machine'}</button>
+    ${editing ? `<button id="mDel" class="btn-danger w-full mt-3"><i data-lucide="trash-2"></i>Delete machine</button>` : ''}
+  `, sh => {
+    const prev = $('#mPrev', sh);
+    const pick = inp => inp.addEventListener('change', () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      if (!f.type.startsWith('image/')) { toast('Please choose an image file', true); inp.value = ''; return; }
+      file = f;
+      if (prevUrl) URL.revokeObjectURL(prevUrl);
+      prevUrl = URL.createObjectURL(f);
+      prev.className = 'preview has'; prev.innerHTML = `<img src="${prevUrl}" alt="Preview">`;
+      inp.value = '';
+    });
+    pick($('#inCam', sh)); pick($('#inLib', sh));
+    $('#btnCam', sh).onclick = () => $('#inCam', sh).click();
+    $('#btnLib', sh).onclick = () => $('#inLib', sh).click();
+    const save = async () => {
+      const btn = $('#mSave', sh), name = $('#mName', sh).value.trim();
+      if (btn.disabled) return;
+      if (!name) { toast('Enter a machine name', true); $('#mName', sh).focus(); return; }
+      if (!editing && !file) { prev.classList.add('err'); toast('A photo is required', true); return; }
+      setBusy(btn, true);
+      try { await saveMachine(machine, name, file); closeSheet(); toast(editing ? 'Machine updated' : 'Machine added'); }
+      catch (err) { console.error(err); toast(err.message || 'Could not save', true); setBusy(btn, false); }
+    };
+    $('#mSave', sh).onclick = save;
+    $('#mName', sh).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
+    if (editing) $('#mDel', sh).onclick = () => confirmSheet({
+      title: 'Delete this machine?', text: 'The machine, its photo and all its weight history will be permanently deleted.', label: 'Delete',
+      onConfirm: async () => {
+        await batchDelete([
+          ...S.entries.filter(x => x.machineId === machine.id).map(x => doc(db, 'users', uid(), 'entries', x.id)),
+          doc(db, 'users', uid(), 'machines', machine.id)
+        ]);
+        if (location.hash.startsWith('#/machine')) location.hash = '#/';
+        toast('Machine deleted');
+      }
+    });
+  });
+}
+async function saveMachine(machine, name, file) {
+  const photo = file ? await photoToDataUrl(file) : null;
+  if (machine) {
+    const patch = { name }; if (photo) patch.photo = photo;
+    await updateDoc(doc(db, 'users', uid(), 'machines', machine.id), patch);
+  } else {
+    await addDoc(machinesCol(), { name, photo, created: Date.now() });
+  }
+}
+
+/* ---------- entry sheet (add / edit weight) ---------- */
+function entrySheet(machineId, entry) {
+  const m = S.machines.find(x => x.id === machineId); if (!m) return;
+  const editing = !!entry; const base = entry || entriesFor(machineId)[0]; let u = validUnit(base?.unit) || S.lastUnit || S.unit;
+  openSheet(`
+    <div class="flex items-center justify-between mb-4">
+      <div><h2 class="text-xl font-bold">${editing ? 'Edit entry' : 'Log weight'}</h2><p class="text-sm text-gray-500">${esc(m.name)}</p></div>
+      <button data-close class="icon-btn" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="grid grid-cols-[1fr_auto] gap-3 items-end">
+      <div><label class="lbl" for="eW">Weight</label>
+        <input id="eW" class="input" style="font-size:24px;font-weight:700" type="number" inputmode="decimal" step="any" min="0" max="5000" placeholder="0" value="${base ? esc(base.weight) : ''}" /></div>
+      <div class="seg" id="eU"><button type="button" data-u="kg" class="${u === 'kg' ? 'on' : ''}">kg</button><button type="button" data-u="lbs" class="${u === 'lbs' ? 'on' : ''}">lbs</button></div>
+    </div>
+    <div class="grid grid-cols-4 gap-2 mt-2" id="eStep">${[-5, -2.5, 2.5, 5].map(d => `<button type="button" data-d="${d}" class="btn-ghost" style="min-height:44px;padding:0 6px">${d > 0 ? '+' : '−'}${Math.abs(d)}</button>`).join('')}</div>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div><label class="lbl" for="eR">Reps <span class="font-normal text-gray-400">(optional)</span></label>
+        <input id="eR" class="input" type="number" inputmode="numeric" step="1" min="1" max="1000" placeholder="—" value="${base && base.reps ? esc(base.reps) : ''}" /></div>
+      <div><label class="lbl" for="eD">Date</label><input id="eD" class="input" type="date" max="${today()}" value="${editing ? esc(entry.date) : today()}" /></div>
+    </div>
+    <div class="mt-4"><label class="lbl" for="eN">Note <span class="font-normal text-gray-400">(optional)</span></label>
+      <input id="eN" class="input" maxlength="120" placeholder="e.g. seat 4, felt easy" value="${entry && entry.note ? esc(entry.note) : ''}" /></div>
+    <button id="eSave" class="btn-primary w-full mt-5">${editing ? 'Save changes' : 'Save weight'}</button>
+    ${editing ? `<button id="eDel" class="btn-danger w-full mt-3"><i data-lucide="trash-2"></i>Delete entry</button>` : ''}
+  `, sh => {
+    sh.querySelectorAll('#eU button').forEach(b => b.onclick = () => {
+      u = b.dataset.u; sh.querySelectorAll('#eU button').forEach(x => x.classList.toggle('on', x === b));
+    });
+    if (!editing) setTimeout(() => { const w = $('#eW', sh); if (w) { w.focus(); try { w.select(); } catch {} } }, 350);
+    sh.querySelectorAll('#eStep button').forEach(b => b.onclick = () => {
+      const el = $('#eW', sh); el.value = String(Math.max(0, round1((parseFloat(el.value) || 0) + Number(b.dataset.d))));
+    });
+    sh.querySelectorAll('input').forEach(i => i.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); $('#eSave', sh).click(); } }));
+    $('#eSave', sh).onclick = async ev => {
+      const w = parseFloat($('#eW', sh).value), rs = $('#eR', sh).value.trim(), date = $('#eD', sh).value;
+      const reps = rs === '' ? null : Number(rs);
+      if (!isFinite(w) || w <= 0 || w > 5000) { toast('Enter a weight between 0 and 5000', true); return; }
+      if (reps !== null && !(Number.isInteger(reps) && reps >= 1 && reps <= 1000)) { toast('Reps must be a whole number 1–1000 (or leave empty)', true); return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(new Date(date + 'T00:00:00'))) { toast('Choose a valid date', true); return; }
+      if (date > today()) { toast('Date can’t be in the future', true); return; }
+      const btn = ev.currentTarget; setBusy(btn, true);
+      try {
+        const note = $('#eN', sh).value.trim().slice(0, 120);
+        const payload = { weight: w, unit: u, reps, date, note };
+        if (editing) await updateDoc(doc(db, 'users', uid(), 'entries', entry.id), payload);
+        else await addDoc(entriesCol(), { machineId, ...payload, created: Date.now() });
+        S.lastUnit = u; store.set('wt_last_unit', u);
+        try { navigator.vibrate && navigator.vibrate(15); } catch {}
+        closeSheet(); toast(editing ? 'Entry updated' : 'Weight saved');
+      } catch (err) { console.error(err); toast(err.message || 'Could not save', true); setBusy(btn, false); }
+    };
+    if (editing) $('#eDel', sh).onclick = () => confirmSheet({
+      title: 'Delete this entry?', text: 'This weight record will be permanently deleted.', label: 'Delete',
+      onConfirm: async () => { await deleteDoc(doc(db, 'users', uid(), 'entries', entry.id)); toast('Entry deleted'); }
+    });
+  });
+}
+
+/* ---------- privacy: export + account deletion ---------- */
+function exportCsv() {
+  const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const names = Object.fromEntries(S.machines.map(m => [m.id, m.name]));
+  const rows = [['Machine', 'Date', 'Weight', 'Unit', 'Reps', 'Note']];
+  [...S.entries].sort((a, b) => String(a.date).localeCompare(String(b.date)))
+    .forEach(e => rows.push([names[e.machineId] || '(deleted machine)', e.date, e.weight, e.unit, e.reps ?? '', e.note ?? '']));
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = `weighttracker-${today()}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+async function wipeAccount(password) {
+  const u = auth.currentUser;
+  await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password));
+  await batchDelete([
+    ...S.entries.map(e => doc(db, 'users', u.uid, 'entries', e.id)),
+    ...S.machines.map(m => doc(db, 'users', u.uid, 'machines', m.id)),
+    doc(db, 'users', u.uid)
+  ]);
+  detach();
+  await deleteUser(u);
+  toast('Account deleted');
+}
+
+/* ---------- auth ---------- */
+function authMsg(ex) {
+  switch (ex && ex.code) {
+    case 'auth/email-already-in-use': return 'That username is already taken.';
+    case 'auth/invalid-credential': case 'auth/user-not-found': case 'auth/wrong-password': case 'auth/invalid-email': return 'Wrong username or password.';
+    case 'auth/weak-password': return `Password must be at least ${MIN_PW} characters.`;
+    case 'auth/too-many-requests': return 'Too many attempts. Wait a moment and try again.';
+    case 'auth/network-request-failed': return 'Network error. Check your connection.';
+    case 'auth/requires-recent-login': return 'Please log in again, then retry.';
+    case 'auth/operation-not-allowed': return 'Email/Password sign-in is not enabled in Firebase Authentication.';
+    case 'permission-denied': return 'Permission denied. Check your Firestore rules.';
+    default: return (ex && ex.message) || 'Something went wrong.';
+  }
+}
+let fails = 0, lockUntil = 0;
+async function handleAuth(form) {
+  const mode = form.dataset.mode, username = $('#aUser').value.trim(), password = $('#aPass').value;
+  const err = $('#authErr'), btn = $('#authBtn');
+  const fail = m => { err.textContent = m; err.classList.remove('hidden'); };
+  err.classList.add('hidden');
+  if (Date.now() < lockUntil) return fail(`Too many attempts. Try again in ${Math.ceil((lockUntil - Date.now()) / 1000)}s.`);
+  if (!USERNAME_RE.test(username)) return fail('Username: 3–20 characters (letters, numbers, . _ -).');
+  if (mode === 'signup' && password.length < MIN_PW) return fail(`Password must be at least ${MIN_PW} characters.`);
+  if (!password) return fail('Enter your password.');
+  setBusy(btn, true);
+  try {
+    const email = mkEmail(username);
+    if (mode === 'login') await signInWithEmailAndPassword(auth, email, password);
+    else {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await setDoc(doc(db, 'users', cred.user.uid), { username, displayName: username, created: Date.now() });
+    }
+  } catch (ex) { console.error(ex); if (mode === 'login' && ++fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; } fail(authMsg(ex)); setBusy(btn, false); }
+}
+
+onAuthStateChanged(auth, user => {
+  S.authReady = true;
+  if (user) {
+    const changed = S.user?.uid !== user.uid;
+    S.user = user;
+    if (changed) { S.profile = null; S.machines = []; S.entries = []; attach(user.uid); }
+  } else {
+    detach(); S.user = null; S.profile = null; S.machines = []; S.entries = []; S.err = false; S.q = '';
+    closeSheet();
+  }
+  render();
+}, e => { console.error(e); S.authReady = true; render(); });
+
+/* ---------- events ---------- */
+app.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const { act, id } = el.dataset;
+  if (act === 'auth-mode') { const u = $('#aUser')?.value || ''; authMode = el.dataset.mode; authView(); $('#aUser').value = u; }
+  else if (act === 'add') machineSheet();
+  else if (act === 'edit') { const m = S.machines.find(x => x.id === id); m && machineSheet(m); }
+  else if (act === 'open') location.hash = '#/machine/' + encodeURIComponent(id);
+  else if (act === 'log') entrySheet(id);
+  else if (act === 'back') location.hash = '#/';
+  else if (act === 'unit') { S.unit = validUnit(el.dataset.unit) || 'kg'; store.set('wt_unit', S.unit); render(); }
+  else if (act === 'edit-entry') { const en = S.entries.find(x => x.id === id); en && entrySheet(el.dataset.m, en); }
+  else if (act === 'export') { try { exportCsv(); } catch (ex) { toast('Could not export', true); } }
+  else if (act === 'reload') location.reload();
+  else if (act === 'home') { if (!location.hash || location.hash === '#/') { S.q = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+  else if (act === 'theme') { S.theme = el.dataset.theme; store.set('wt_theme', S.theme); applyTheme(); render(); }
+  else if (act === 'accent') { if (ACCENT_KEYS.includes(el.dataset.accent)) { S.accent = el.dataset.accent; store.set('wt_accent', S.accent); applyTheme(); render(); } }
+  else if (act === 'avatar') $('#inAvatar')?.click();
+  else if (act === 'avatar-remove') { try { await setDoc(profileDoc(), { photo: null }, { merge: true }); toast('Photo removed'); } catch (ex) { toast(authMsg(ex), true); } }
+  else if (act === 'delete-account') confirmSheet({
+    title: 'Delete your account?', label: 'Delete forever', password: true,
+    text: 'This permanently erases your account, machines, photos and all weight history. It cannot be undone. Enter your password to confirm.',
+    onConfirm: pw => wipeAccount(pw)
+  });
+  else if (act === 'logout') { try { await signOut(auth); } catch (ex) { toast(authMsg(ex), true); } location.hash = '#/'; }
+});
+
+app.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'authForm') handleAuth(f);
+  else if (f.id === 'nameForm') {
+    const name = $('#pName').value.trim(), btn = f.querySelector('button');
+    if (!name || name.length > 30) return toast('Name must be 1–30 characters', true);
+    setBusy(btn, true);
+    try { await setDoc(profileDoc(), { displayName: name }, { merge: true }); toast('Name updated'); }
+    catch (ex) { toast(authMsg(ex), true); }
+    setBusy(btn, false);
+  } else if (f.id === 'passForm') {
+    const cur = $('#pCur').value, p = $('#pPass').value, btn = f.querySelector('button');
+    if (p.length < MIN_PW) return toast(`New password must be at least ${MIN_PW} characters`, true);
+    setBusy(btn, true);
+    try {
+      await reauthenticateWithCredential(S.user, EmailAuthProvider.credential(S.user.email, cur));
+      await updatePassword(S.user, p);
+      $('#pCur').value = ''; $('#pPass').value = ''; toast('Password updated');
+    } catch (ex) { toast(authMsg(ex), true); }
+    setBusy(btn, false);
+  }
+});
+
+app.addEventListener('input', e => {
+  if (e.target.id === 'search') { S.q = e.target.value; const g = $('#grid'); if (g) { g.innerHTML = cardsHtml(); icons(); } }
+});
+app.addEventListener('change', async e => {
+  if (e.target.id !== 'inAvatar') return;
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  if (!f.type.startsWith('image/')) return toast('Please choose an image file', true);
+  try { await setDoc(profileDoc(), { photo: await avatarToDataUrl(f) }, { merge: true }); toast('Profile picture updated'); }
+  catch (ex) { toast(ex.message || 'Could not update picture', true); }
+});
+window.addEventListener('hashchange', () => { closeSheet(); window.scrollTo(0, 0); render(); });
+applyTheme();
+render();
+</script>
+<script>
+// Fallback if the Firebase module could not be downloaded (offline / blocked network)
+setTimeout(function () {
+  if (!window.__wtReady) document.getElementById('app').innerHTML =
+    '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-family:sans-serif">' +
+    '<p style="font-weight:600;color:#374151">WeightTracker couldn’t load. Check your connection and try again.</p>' +
+    '<button onclick="location.reload()" style="min-height:48px;padding:0 24px;border:0;border-radius:14px;background:#2563EB;color:#fff;font-size:16px;font-weight:600">Reload</button></div>';
+}, 15000);
 </script>
 </body>
 </html>
